@@ -8,6 +8,8 @@ Projet EMSI 5A — Écosystème Big Data 2. Suivi des trajets Pedali.ma avec Spa
 
 ## Notes
 
+- [[PLAN-Jalon]] ← plan daté 23/11, commandes, états
+- [[Git]] ← état du dépôt
 - [[00 - Plan Jalon 1]]
 - [[01 - Journal]]
 - [[02 - Environnement]]

@@ -1,0 +1,998 @@
+% ==========================================================================
+%  Rapport Pedali.ma — Écosystème Big Data 2 (Jalons 1 et 2)
+%  Compilation : pdflatex Rapport_Pedali.tex  (×2, pour le sommaire)
+% ==========================================================================
+\documentclass[a4paper,10pt,oneside]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+\usepackage[margin=1.3cm,top=1.5cm,bottom=1.4cm]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{listings}
+\usepackage{amssymb}
+\usepackage[hidelinks,bookmarks=true,unicode]{hyperref}
+
+% ------------------------------------------------------------------ couleurs
+\definecolor{bleu}{HTML}{0B3D6B}
+\definecolor{clay}{HTML}{C4785E}
+\definecolor{sage}{HTML}{6E8B6D}
+\definecolor{grisf}{HTML}{555555}
+\definecolor{fondcode}{HTML}{F4F1EC}
+\definecolor{bordcode}{HTML}{E3DCD3}
+\definecolor{inkcode}{HTML}{2E2B28}
+
+% ------------------------------------------------------------------ listings
+\lstset{
+  basicstyle=\ttfamily\footnotesize,
+  backgroundcolor=\color{fondcode},
+  frame=single,
+  rulecolor=\color{bordcode},
+  framesep=4pt,
+  breaklines=true,
+  breakatwhitespace=false,
+  columns=flexible,
+  keepspaces=true,
+  showstringspaces=false,
+  keywordstyle=\color{bleu}\bfseries,
+  commentstyle=\color{sage}\itshape,
+  stringstyle=\color{clay},
+  upquote=true,
+  aboveskip=4pt,
+  belowskip=4pt,
+  xleftmargin=0pt,
+  xrightmargin=0pt,
+}
+
+% ------------------------------------------------------------------ mise en page
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\textcolor{grisf}{EMSI — Écosystème Big Data 2}}
+\fancyhead[R]{\footnotesize\textcolor{grisf}{Rapport Pedali.ma — Jalons 1 et 2}}
+\fancyfoot[C]{\footnotesize\textcolor{grisf}{\thepage}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{clay}\leaders\hrule height \headrulewidth\hfill}}
+
+\titleformat{\section}{\normalfont\Large\bfseries\color{bleu}}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\normalfont\large\bfseries\color{bleu!85!black}}{\thesubsection}{0.6em}{}
+\titleformat{\subsubsection}{\normalfont\normalsize\bfseries\color{clay}}{\thesubsubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{10pt}{4pt}
+\titlespacing*{\subsection}{0pt}{7pt}{3pt}
+\titlespacing*{\subsubsection}{0pt}{5pt}{2pt}
+
+\setlist[itemize]{leftmargin=1.4em,topsep=4pt,partopsep=0pt,itemsep=2pt}
+\setlist[enumerate]{leftmargin=1.6em,topsep=4pt,partopsep=0pt,itemsep=2pt}
+\setlist[description]{font=\bfseries\sffamily\color{bleu},style=nextline}
+
+\graphicspath{{images/}}
+\hypersetup{
+  pdftitle={Rapport Pedali.ma — Plateforme Big Data (Jalons 1 et 2)},
+  pdfauthor={Hajar Benlemlih, Ferdaous Elmousati},
+  pdfsubject={EMSI — Écosystème Big Data 2},
+}
+
+\newcommand{\chiffre}[1]{\textbf{\textcolor{clay}{#1}}}
+\newcommand{\code}[1]{\texttt{#1}}
+\setlength{\emergencystretch}{3em}
+
+\begin{document}
+
+% ==========================================================================
+%  PAGE DE GARDE
+% ==========================================================================
+\thispagestyle{empty}
+\begin{center}
+\includegraphics[width=6.5cm]{logo_emsi}\\[1.2cm]
+{\Large\bfseries\color{bleu} École Marocaine des Sciences de l'Ingénieur}\\[0.2cm]
+{\normalsize Rabat}\\[2.4cm]
+{\normalsize Module : Écosystème Big Data 2}\\[0.15cm]
+{\small 5\textsuperscript{e} année — Année universitaire 2026--2027}\\[3.2cm]
+\end{center}
+
+\begin{center}
+{\fontsize{36}{40}\selectfont\bfseries\color{bleu} RAPPORT}\\[1.0cm]
+{\fontsize{19}{24}\selectfont\bfseries\color{bleu} Projet Pedali.ma}\\[0.6cm]
+\end{center}
+
+\begin{center}
+{\Large Plateforme Big Data : du cluster Spark distribué}\\[0.15cm]
+{\Large au pipeline temps réel et à l'analyse de graphe}\\[0.8cm]
+{\normalsize\textit{\textcolor{grisf}{Spark Core (RDD) · Spark SQL · Kafka · Structured Streaming · Delta Lake · MinIO · GraphFrames \& GraphX}}}
+\end{center}
+
+\vfill
+\begin{center}
+{\small\textcolor{grisf}{Réalisé par}}\\[0.4cm]
+{\Large\bfseries Hajar Benlemlih \qquad Ferdaous Elmousati}\\[0.4cm]
+{\small\textcolor{grisf}{Novembre -- Décembre 2026}}
+\end{center}
+
+\newpage
+
+% ==========================================================================
+\section{Introduction générale}
+
+Pedali.ma est une plateforme marocaine de mobilité urbaine (vélos,
+trottinettes, scooters en libre-service) dans quatre villes~: Casablanca,
+Marrakech, Rabat et Tanger. Chaque étape du cycle de vie d'un trajet
+(réservation, déverrouillage, départ, fin, annulation, signalement de panne)
+génère un événement horodaté. L'exploitation de ce flux, historique comme temps
+réel, est au cœur du projet.
+
+L'objectif du projet était de construire, entièrement en local, un
+\textbf{écosystème Big Data complet} puis de l'exploiter en deux phases~:
+le \textbf{jalon 1} (parties 1 à 3) déploie le cluster Spark dans Docker
+(Kafka, MinIO, Jupyter), traite l'historique de 50~000 événements en batch
+(RDD puis Spark SQL) jusqu'à l'écriture d'un Parquet partitionné dans MinIO ;
+le \textbf{jalon 2} (parties 4 à 6) ingère le flux Kafka en temps réel avec
+Structured Streaming, construit un pipeline à fenêtres persistées en Delta,
+démontre la reprise après arrêt (exactement-une-fois), puis analyse le graphe
+stations--trijets avec GraphFrames et GraphX.
+
+Le jeu de données utilisé contient \chiffre{50\,000} événements, dont
+\chiffre{15\,918} trajets terminés (\code{ENDED}), répartis sur quatre villes et
+référençant \chiffre{400} stations. À l'issue des six parties, la chaîne complète
+produit \chiffre{255\,092} lignes Silver, \chiffre{19} lignes de KPI Gold au format
+Delta, un graphe de \chiffre{400} sommets et \chiffre{22\,656} arêtes, et
+\chiffre{2\,229} métriques de graphe exportées. Toutes les assertions embarquées
+dans les scripts passent (\texttt{ASSERT OK}).
+
+Ce rapport présente l'architecture (section~\ref{sec:arch}), les six parties
+des deux jalons avec leurs résultats mesurés
+(sections~\ref{sec:j1} et~\ref{sec:j2}), le bilan consolidé
+(section~\ref{sec:res}), le retour d'expérience
+(section~\ref{sec:defis}) et les perspectives (section~\ref{sec:concl}).
+
+% ==========================================================================
+\section{Écosystème et architecture}
+\label{sec:arch}
+
+\subsection{Architecture d'ensemble}
+
+L'ensemble des services est orchestré par un fichier \code{docker-compose.yml}.
+Le cluster Spark est en mode \emph{standalone}~: un conteneur maître, deux
+conteneurs workers, un broker Kafka en mode KRaft sans ZooKeeper, un serveur
+MinIO compatible S3, et un Jupyter Notebook pour la validation. La
+table~\ref{tab:services} récapitule les services, leurs rôles et leurs ports.
+
+\begin{table}[htbp]
+\centering
+\caption{Services de l'écosystème et ports exposés.}
+\label{tab:services}
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Service} & \textbf{Rôle} & \textbf{Port(s)} \\
+\midrule
+Spark Master & Cluster manager, driver, UI du cluster & 7077, 8080, 4040 \\
+Spark Worker $\times$ 2 & Exécuteurs (2 cœurs, 1 Gio chacun) & 8081, 8082 \\
+Kafka (KRaft) & Journal d'événements, topic \code{trips} (3 partitions) & 9092 / 29092 \\
+MinIO & Stockage objet compatible S3, bucket \code{lake} & 9000, 9001 \\
+Jupyter & Développement et validation PySpark & 8888 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Le conteneur \code{kafka-init} crée le topic \code{trips} avec \textbf{trois
+partitions} au démarrage, et le conteneur \code{minio-init} crée le bucket
+\code{lake} avec les préfixes \code{bronze/}, \code{silver/}, \code{gold/} et
+\code{checkpoints/}. Ces deux initialisations sont idempotentes~: relancer le
+compose ne recrée rien.
+
+\subsection{Modèle de données}
+
+Deux fichiers accompagnent le projet~: \code{producer.py} (générateur
+d'événements, modes \code{file}, \code{kafka}, \code{console}) et
+\code{stations.json} (référentiel des \chiffre{400} stations, JSONL un objet
+par ligne, lu avec schéma explicite). Un événement comporte treize champs
+(\code{trip\_id}, \code{user\_id}, \code{vehicle\_id}, \code{vehicle\_type},
+\code{start\_station}, \code{end\_station}, \code{city}, \code{status},
+\code{duration\_s}, \code{distance\_km}, \code{battery\_pct},
+\code{price\_mad}, \code{event\_time})~; hors \code{ENDED}, les champs de fin
+de trajet (\code{end\_station}, \code{duration\_s}, \code{distance\_km},
+\code{price\_mad}) valent \code{null}. Le référentiel de stations comporte
+huit champs~: \code{station\_id}, \code{name}, \code{city}, \code{district},
+\code{zone\_type}, \code{capacity}, \code{latitude}, \code{longitude}.
+
+\subsection{Qualité du jeu de données}
+
+La génération de l'historique produit
+\chiffre{50\,000} événements couvrant la période du 9 au 15 novembre 2026, soit
+2,1~Mo au format JSONL. La table~\ref{tab:statuts} donne la répartition des
+statuts et les défauts de qualité volontairement introduits, que notre pipeline
+doit absorber.
+
+\begin{table}[htbp]
+\centering
+\caption{Répartition des statuts et qualité du jeu de données (50\,000 événements).}
+\label{tab:statuts}
+\begin{tabular}{@{}l@{\qquad}r@{\qquad}l@{}}
+\toprule
+\textbf{Statut} & \textbf{Nombre} & \textbf{Remarque} \\
+\midrule
+\code{RESERVED}    & 16\,847 & réservations ouvertes \\
+\code{UNLOCKED}    & 15\,960 & véhicules déverrouillés \\
+\code{ENDED}       & 15\,918 & trajets terminés : base du chiffre d'affaires \\
+\code{CANCELLED}   & 891     & annulations \\
+\code{FAULT\_REPORTED} & 384 & pannes signalées \\
+\midrule
+Trajets uniques   & 16\,531 & 961 doublons à filtrer \\
+Trajets en retard & 2\,541  & gérés par le watermark (jalon 2) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Les 961 doublons et les 2\,541 événements en retard ne sont pas des défauts du
+jeu~: ils servent à valider la déduplication et la gestion de l'état temporel du
+pipeline de streaming.
+
+\subsection{Versions des composants}
+
+\begin{table}[htbp]
+\centering
+\caption{Versions des composants de l'écosystème.}
+\label{tab:versions}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Composant} & \textbf{Version} \\
+\midrule
+Spark & 3.5.6 (image \code{bitnamilegacy/spark:3.5}) \\
+Kafka & 3.7 KRaft (\code{bitnamilegacy/kafka:3.7}) \\
+MinIO & \code{bitnamilegacy/minio:2025.4.22} + client mc \\
+Hadoop AWS & 3.3.4 \\
+aws-java-sdk-bundle & 1.12.262 \\
+Delta Lake & 3.2.0 (\code{io.delta:delta-spark\_2.12:3.2.0}) \\
+GraphFrames & 0.8.3-spark3.5-s\_2.12 (+ pip \code{graphframes}) \\
+kafka-python (dans spark-master) & 3.0.13 \\
+Java (hôte, validation locale) & 17 \\
+PySpark (hôte) & 3.5.9 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Trois couches de données}
+
+Le stockage objet MinIO est organisé en trois couches, modèle repris du
+\emph{data lakehouse}~: \textbf{bronze} (données brutes reçues de Kafka ou de
+l'historique, JSON partitionné), \textbf{silver} (données nettoyées,
+dédupliquées, enrichies par jointure aux stations, partitionnées par ville et
+date) et \textbf{gold} (KPI Delta par fenêtre, métriques et corridors de
+graphe).
+
+% ==========================================================================
+\section{Jalon 1 : du cluster à l'analyse batch}
+\label{sec:j1}
+
+Le jalon 1 valide la chaîne complète de traitement batch~: cluster Spark
+opérationnel, ingestion et traitement RDD, analyse SQL avec plan optimisé, et
+stockage objet partitionné dans MinIO.
+
+\subsection{Partie 1 : cluster et positionnement}
+\label{sec:p1}
+
+\subsubsection{Les quatre rôles dans notre déploiement}
+
+\begin{description}
+  \item[Driver] programme principal~: \code{SparkSession}/\code{SparkContext},
+  DAG, planification. Il tourne dans le conteneur \code{spark-master} via
+  \code{spark-submit --master spark://spark-master:7077}.
+  \item[Executors] JVM sur \code{spark-worker-1/2}~: exécution des tâches,
+  partitions en mémoire via \code{ended.persist()}.
+  \item[Cluster Manager] master standalone (port 7077, UI 8080)~: allocation
+  des ressources, supervision des workers.
+  \item[SparkContext] point d'entrée côté driver~: négocie les exécuteurs,
+  expose \code{defaultParallelism}, \code{master}, \code{appName}.
+\end{description}
+
+La figure~\ref{fig:master} confirme l'état attendu du cluster~: deux workers
+\code{ALIVE}, quatre cœurs disponibles et 2~Gio de mémoire au total.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=8.5cm]{Master UI.jpg}
+\caption{Spark Master UI : deux workers ALIVE, 4 cœurs et 2 Gio de mémoire.}
+\label{fig:master}
+\end{figure}
+
+\subsubsection{Deux limites de MapReduce corrigées par Spark}
+
+MapReduce matérialise chaque sortie sur HDFS et relance un job par étape. Spark
+corrige ces deux limites~: pour la Partie~2, le RDD \code{ended} est gardé en
+mémoire via \code{persist()} et les passes s'enchaînent dans un seul DAG
+(18 stages dont 4 sautés)~; pour la Partie~3, les transformations \emph{lazy}
+permettent d'écrire jointures, agrégations et écriture Parquet sans job
+intermédiaire sur disque.
+
+\subsection{Partie 2 : Spark Core (RDD)}
+\label{sec:p2}
+
+\subsubsection{Transformations \emph{lazy} et actions}
+
+Le pipeline de la Partie~2 lit le JSON, parse, filtre les trajets terminés puis
+calcule les indicateurs demandés. Le RDD filtré est \emph{persisté} pour éviter
+de relire le fichier à chaque action~: \code{textFile}, \code{map},
+\code{filter}, \code{reduceByKey}, \code{sortBy}, \code{persist} sont des
+\textbf{transformations} (lazy)~; \code{count}, \code{collect},
+\code{takeOrdered} sont des \textbf{actions} qui déclenchent un job.
+\code{toDebugString()} montre le \emph{lineage} après \code{persist}
+(\code{MapPartitionsRDD} $\leftarrow$ \code{HadoopRDD} \code{textFile}).
+
+\subsubsection{Shuffle, stages et tolérance aux pannes}
+
+\code{reduceByKey} (CA par ville, durée par ville\,$\times$\,type) et
+\code{sortBy} provoquent un \textbf{shuffle}~: les paires sont repartitionnées
+par clé (fonction de hachage) afin que toutes les valeurs d'une même ville
+arrivent sur le même réducteur. Un stage est coupé à chaque frontière de
+shuffle~; la Spark UI affiche ces stages ainsi que les volumes \emph{Shuffle
+Read/Write}.
+
+Sur notre exécution mesurée dans la Spark UI, la Partie~2 totalise
+\chiffre{18 stages}, dont \chiffre{14 exécutés} et \chiffre{4 sautés} grâce à la
+réutilisation du RDD persisté. La Partie~3, elle,
+compte 13~jobs et 23~stages (dont 9 sautés).
+
+Chaque RDD connaît la suite de transformations qui l'a produit. Si une partition
+est perdue (executor arrêté), Spark la \textbf{recalcule} depuis la source ou
+depuis le dernier checkpoint, sans rejouer tout le job~: c'est la
+\textbf{tolérance aux pannes par lineage}, qui évite la réplication
+systématique sur HDFS.
+
+\subsubsection{Résultats mesurés}
+
+La table~\ref{tab:ca} donne le chiffre d'affaires par ville calculé par
+\code{reduceByKey} sur les 15\,918 trajets \code{ENDED}.
+
+\begin{table}[htbp]
+\centering
+\caption{Chiffre d'affaires par ville (50\,000 événements, 15\,918 ENDED).}
+\label{tab:ca}
+\begin{tabular}{@{}lr@{}}
+\toprule
+\textbf{Ville} & \textbf{Chiffre d'affaires (MAD)} \\
+\midrule
+Casablanca & 114\,023,63 \\
+Marrakech  & 59\,185,71 \\
+Rabat      & 57\,259,36 \\
+Tanger     & 46\,185,24 \\
+\midrule
+\textbf{Total} & \textbf{276\,653,94} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{itemize}
+  \item \textbf{Top~5 des stations de départ}~: \code{S-MAR-002} (168),
+  \code{S-MAR-004} (160), \code{S-MAR-005} (152), \code{S-CAS-001} (147),
+  \code{S-MAR-001} (137)~: la boucle touristique de Marrakech domine.
+  \item \textbf{Durées moyennes (s)} par type~: BIKE $\approx$
+  1\,400--1\,674, EBIKE $\approx$ 1\,007--1\,273, SCOOTER $\approx$
+  1\,073--1\,372.
+  \item \textbf{Temps}~: \chiffre{13,2 s} sur le cluster (2 workers, 4 cœurs)
+  contre 54,7 s en local (démarrage JVM compris).
+\end{itemize}
+
+\subsection{Partie 3 : Spark SQL et DataFrames}
+\label{sec:p3}
+
+\subsubsection{Schéma explicite}
+
+Deux \code{StructType} sont déclarés dans le script~: un pour l'événement
+(13 champs, \code{duration\_s} en \code{LongType}, \code{price\_mad} en
+\code{DoubleType}, \code{battery\_pct} en \code{IntegerType}) et un pour la
+station (8 champs). La lecture utilise \code{spark.read.schema} puis
+\code{.json}~: aucune inférence, donc pas de scan
+supplémentaire et des types stables (\code{price\_mad} reste un \code{double}
+et ne devient pas une chaîne).
+
+\subsubsection{DataFrame, SQL et RDD}
+
+L'API DataFrame et \code{spark.sql} donnent le \textbf{même résultat}, vérifié
+par une assertion d'égalité dans le script. En RDD, le parsing JSON et le
+typage sont manuels et aucune optimisation n'est possible~; avec les
+DataFrames, le moteur \textbf{Catalyst} réordonne les filtres, pousse les
+prédicats, choisit la stratégie de jointure et élimine les colonnes inutiles,
+tandis que \textbf{Tungsten} gère le format binaire en mémoire et le codegen
+Java pour les boucles chaudes.
+
+\subsubsection{Jointure et plan physique : \code{explain(True)}}
+
+L'extrait réel de \code{explain(True)} retient un \textbf{BroadcastHashJoin}
+(\code{BuildRight})~: le référentiel des stations (400 lignes) est diffusé sur
+chaque executor, ce qui évite un shuffle de la table des trajets. Un
+\code{SortMergeJoin} apparaîtrait si le référentiel était volumineux.
+
+\subsubsection{UDF ou fonctions natives~?}
+
+La colonne \code{trip\_band} classe chaque trajet en trois bandes~: court
+($<$ 10 min), moyen (10--30 min), long ($>$ 30 min). Deux implémentations ont
+été comparées à résultat strictement identique (assertion d'égalité).
+
+\begin{table}[htbp]
+\centering
+\caption{Comparaison UDF Python et fonction native \code{when/otherwise}.}
+\label{tab:udf}
+\begin{tabular}{@{}llp{7.5cm}@{}}
+\toprule
+\textbf{Implémentation} & \textbf{Temps (local)} & \textbf{Remarque} \\
+\midrule
+UDF Python & 8,04 s & sérialisation Python $\leftrightarrow$ JVM par ligne~; Catalyst ne voit pas la logique \\
+\code{when/otherwise} & 1,08 s & expression native, optimisée par Catalyst et codegen Tungsten \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Répartition obtenue (identique dans les deux cas)~: court 4\,805, moyen 7\,312,
+long 3\,801. \textbf{Conclusion}~: préférer les fonctions natives et réserver
+les UDF aux logiques impossibles à exprimer en SQL.
+
+\subsubsection{Écriture Parquet dans MinIO}
+
+Les trajets enrichis (\code{trip\_band}, \code{zone\_type}, \code{district})
+sont écrits en Parquet avec \code{partitionBy("city")} dans
+\code{s3a://lake/silver/trips\_history/}~: quatre partitions
+\code{city=Casablanca/Marrakech/Rabat/Tanger}, marqueur \code{\_SUCCESS} et
+16 fichiers Parquet au total.
+
+\subsubsection{Temps d'exécution}
+
+La Partie~3 est plus rapide que la Partie~2 en local (35,7 s contre 54,7 s)
+grâce au schéma explicite et au plan optimisé. Sur le cluster, elle prend
+59,3~s, dont l'essentiel correspond à la résolution Ivy des jars S3A au premier
+lancement~; hors téléchargement, le job est du même ordre que la Partie~2
+(13,2 s).
+
+\subsection{Limites du jalon 1}
+
+Les mesures locales sont bruitées par le démarrage de la JVM sous Windows~; les
+temps de référence retenus sont ceux du cluster. Le générateur arrondit
+\code{price\_mad} à deux décimales~; les agrégats sont exacts au centime.
+
+% ==========================================================================
+\section{Jalon 2 : du temps réel au graphe}
+\label{sec:j2}
+
+Le jalon 2 valide la chaîne complète temps réel~: ingestion Kafka, déduplication
+bornée, enrichissement, trois modèles de fenêtres, persistance Delta versionnée,
+reprise sans perte après arrêt, puis analyse de graphe sous deux API
+complémentaires. L'architecture reste celle du jalon~1~; seul le code évolue.
+
+\subsection{Optimisations mémoire}
+\label{sec:mem}
+
+L'exécution prolongée de jobs de streaming a imposé des réglages de mémoire
+sur une machine hôte de 7,4~Go~: Kafka plafonné à 1~Go
+(\code{KAFKA\_HEAP\_OPTS}, \code{mem\_limit}), MinIO à 600~Mo
+(\code{GOMEMLIMIT=400MiB}), Jupyter en profile à la demande ($-500$ Mo au
+repos), Spark P5 avec un seul exécutant de 768~Mo et
+\code{shuffle.partitions=8}, Spark P6 en jobs locaux \code{local[2]} avec
+driver 512~Mo (un seul JVM, adapté à 400 sommets).
+
+\subsection{Partie 4 : ingestion Kafka vers Spark}
+\label{sec:p4}
+
+\code{spark.readStream.format}(\code{"kafka"}) lit le topic \code{trips} (3
+partitions) en mode \code{append}, avec un schéma explicite (\code{value}
+casté en chaîne, puis JSON parsé). Le trigger est fixé à 5~secondes~:
+chaque micro-batch est imprimé en console (extrait~: \code{Batch: 3}, colonnes
+\code{trip\_id}, \code{vehicle\_type}, \code{city}, \code{status}, \dots —
+logs complets dans \code{docs/captures/part4\_console.log}). Les événements
+bruts sont écrits en JSON dans \code{s3a://lake/bronze/trips\_raw/}
+(partitionné) pour traçabilité, avant tout enrichissement.
+
+\subsection{Partie 5 : pipeline Structured Streaming}
+\label{sec:p5}
+
+\subsubsection{Chaîne de traitement}
+
+Le flux Kafka est dédupliqué puis joint en \emph{stream-static} au référentiel
+des stations (broadcast) avant d'être réparti en \textbf{quatre requêtes
+concurrentes} (table~\ref{tab:requetes}).
+
+\begin{table}[htbp]
+\centering
+\caption{Les quatre requêtes concurrentes de la Partie~5.}
+\label{tab:requetes}
+\begin{tabular}{@{}lp{6.4cm}lp{4.2cm}@{}}
+\toprule
+\textbf{Requête} & \textbf{Traitement} & \textbf{Fenêtre} & \textbf{Sink} \\
+\midrule
+\code{silver} & \code{dropDuplicates(trip\_id, status)} + watermark 10 min, enrichissement & --- & Parquet partitionné (\code{city}, \code{event\_date}) \\
+\code{gold\_kpi} & agrégation CA / trips / durée moyenne par ville & tumbling 10 min & Delta --- \code{lake/gold/kpi\_city\_10min} \\
+\code{sliding} & trajets, pannes, annulations + taux & sliding 10 min / pas 5 min & console (\code{update}) \\
+\code{session} & sessions utilisateur par gap 5 min & session 5 min & console (\code{append}) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=9cm]{Spark_UI_Streaming.png}
+\caption{Spark UI onglet \emph{Structured Streaming} : les 4 requêtes P5 actives (\code{p5\_silver}, \code{p5\_gold\_kpi}, \code{p5\_sliding}, \code{p5\_session}), micro-batches toutes les 5 s.}
+\label{fig:streaming}
+\end{figure}
+
+La clause \code{withWatermark}(\code{"event\_time"}, \code{"10 minutes"})
+borne l'état de la
+déduplication et des fenêtres~: les événements en retard de plus de 10 minutes
+sont écartés, ce qui empêche la croissance infinie du \emph{state store}.
+\code{maxOffsetsPerTrigger} $=$ 20\,000 limite le volume lu par micro-batch.
+
+\subsubsection{Modèle source $\rightarrow$ transformation $\rightarrow$ sink}
+
+Structured Streaming repose sur le modèle de la \textbf{table infinie}~: le flux
+Kafka est vu comme une table dont les lignes arrivent en continu. Le programme
+définit une \emph{source} (le topic \code{trips}), une série de
+\emph{transformations} (parse JSON, filtre, jointure, agrégation) et un
+\emph{sink} (console, Parquet, Delta). À chaque \code{trigger}, Spark fige un
+nouveau morceau de la table infinie --- le \textbf{micro-batch} --- et
+l'applique aux transformations.
+
+\begin{itemize}
+  \item \textbf{Micro-batch} (\code{trigger(processingTime="5 seconds")})~:
+  traité par le moteur batch classique, faible latence (quelques secondes),
+  bon débit. C'est le mode utilisé dans ce projet.
+  \item \textbf{Traitement continu} (\code{trigger(continuous="1 second")})~:
+  une ligne à la fois, latence minimale mais fonctionnalités réduites (pas
+  d'agrégation ni de jointure)~; il n'a donc pas été retenu pour nos fenêtres.
+\end{itemize}
+
+\begin{table}[htbp]
+\centering
+\caption{Les trois modes de sortie de Structured Streaming.}
+\label{tab:modes}
+\begin{tabularx}{\textwidth}{@{}lXp{6.6cm}@{}}
+\toprule
+\textbf{Mode} & \textbf{Comportement} & \textbf{Notre usage} \\
+\midrule
+\code{append} & seules les lignes définitives sont émises (jamais modifiées) & flux brut console, Bronze, sessions \\
+\code{complete} & réémet le tableau complet à chaque batch & comptage trajets par ville/statut \\
+\code{update} & réémet les lignes modifiées depuis le dernier batch & fenêtre sliding (taux de pannes) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Exemple de watermark dans nos logs}~: un événement \code{ENDED}
+horodaté à 11\,h\,00 mais reçu à 11\,h\,15 (15~minutes de retard $>$ les 10
+minutes de watermark) est écarté du \emph{state store}~: ni émission en mode
+\code{append}, ni gonflement de l'état. Un événement en retard de 5~minutes,
+lui, est pris en compte et met à jour les agrégations en mode \code{update}.
+Sans ce mécanisme, l'état de la déduplication et des fenêtres croîtrait
+indéfiniment.
+
+\subsubsection{Résultats}
+
+La fenêtre \emph{tumbling} 10 minutes produit 19 lignes Delta au total
+(extrait en table~\ref{tab:kpi}).
+
+\begin{table}[htbp]
+\centering
+\caption{Extrait du Gold Delta — fenêtre tumbling 10 minutes.}
+\label{tab:kpi}
+\begin{tabular}{@{}lllrr@{}}
+\toprule
+\textbf{Fenêtre} & \textbf{Ville} & \textbf{Trips} & \textbf{CA (MAD)} & \textbf{Durée moy. (s)} \\
+\midrule
+11:30 $\rightarrow$ 11:40 & Casablanca & 247 & 3\,761,80 & 1\,039,9 \\
+11:30 $\rightarrow$ 11:40 & Marrakech  & 146 & 1\,885,40 & 876,6 \\
+13:30 $\rightarrow$ 13:40 & Casablanca & 898 & 14\,220,48 & 1\,096,1 \\
+13:30 $\rightarrow$ 13:40 & Tanger     & 406 & 5\,485,38 & 896,4 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{itemize}
+  \item \textbf{Fenêtre sliding} (Batch 10, console)~: Casablanca
+  19:55$\rightarrow$20:05 = 4\,258 trajets, 33 pannes, 63 annulations
+  (\code{fault\_rate} 0,8~\%).
+  \item \textbf{Fenêtre session} (Batch 8)~: sessions utilisateur de 5 minutes,
+  ex. \code{U-45628} 15:39:18$\rightarrow$15:44:18.
+  \item \textbf{\code{DESCRIBE HISTORY}} sur le Delta Gold montre les commits
+  streaming~: version 0 (\code{epochId} 0, 0 ligne) puis version 1
+  (\code{epochId} 1, \code{numOutputRows=19}, 6 fichiers ajoutés) --- chaque
+  micro-batch réussi devient une version Delta consultable.
+\end{itemize}
+
+\subsubsection{Réglages de production}
+
+\code{spark.sql.shuffle.partitions=8} (au lieu de 200) fait passer les batches
+de $\approx$285~s à quelques secondes~; un seul exécutant de 768~Mo évite la
+pression mémoire sur le consumer Kafka (deux à 512~Mo faisaient tomber le
+pipeline)~; enfin, 30 secondes de grâce avant l'arrêt laissent les batches en
+vol commettre leurs offsets proprement.
+
+\subsection{Reprise après arrêt et exactement-une-fois}
+\label{sec:reprise}
+
+\subsubsection{Démonstration (énoncé 3.5.2-6)}
+
+Séquence exécutée~: arrêt des requêtes $\rightarrow$ le producteur Kafka tourne
+2 minutes ($\approx$ 2\,670 événements) $\rightarrow$ redémarrage du pipeline.
+Les offsets lus dans les checkpoints S3 avant et après la reprise (table~\ref{tab:offsets})
+prouvent la reprise sans perte. Le topic ne montre aucun \emph{consumer
+group}~: Spark lit Kafka en accès direct (\code{assign}) et gère lui-même la
+position de lecture dans son checkpoint.
+
+\begin{table}[htbp]
+\centering
+\caption{Offsets des checkpoints avant et après la reprise.}
+\label{tab:offsets}
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Checkpoint} & \textbf{Avant} & \textbf{Après} & \textbf{Lecture} \\
+\midrule
+\code{silver\_trips\_clean}   & 86\,844 & 93\,524 & reprise exacte du backlog \\
+\code{session\_5min}          & 66\,803 & 73\,482 & reprise exacte du backlog \\
+\code{gold\_kpi\_10min}       & 20\,043 & 20\,043 & batch non committé rejoué, pas de saut \\
+\code{sliding\_10min\_5min}   & 80\,167 & 80\,167 & idem \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{Pourquoi exactement-une-fois~? (énoncé 3.5.2-7)}
+
+\begin{description}
+  \item[Offsets commités avec le batch] les offsets lus au démarrage d'un
+  micro-batch sont écrits dans le checkpoint et le commit n'intervient qu'après
+  succès du batch~: crash avant commit $\Rightarrow$ rejeu complet du batch,
+  crash après $\Rightarrow$ aucune relecture.
+  \item[Idempotence des sinks] le Silver Parquet réécrit les mêmes partitions
+  déterministes (ville, date) et le Delta Gold signe chaque batch par un numéro
+  de version atomique~: rejouer produit les mêmes lignes, jamais d'incohérence.
+  \item[Déduplication bornée] \code{dropDuplicates(trip\_id, status)} avec
+  watermark 10 minutes écarte les réémissions dans la fenêtre d'état, y compris
+  lors d'un rejeu partiel.
+\end{description}
+
+\textbf{Preuve empirique}~: 6\,680 événements consommés après redémarrage, zéro
+perte, les compteurs Silver/Session progressant exactement de la taille du
+backlog produit pendant l'arrêt.
+
+\subsubsection{Pourquoi un sink console n'offre pas exactement-une-fois~?}
+
+Le sink \emph{console} n'est ni transactionnel ni idempotent~: si un batch est
+rejoué après un crash, les mêmes lignes sont réimprimées et le destinataire
+reçoit des doublons indistingables. Nos sinks de production sont au contraire
+\textbf{idempotents}~: Parquet réécrit les mêmes partitions, Delta attribue un
+numéro de version atomique à chaque batch. C'est la combinaison \emph{source
+rejouable (Kafka) + checkpoint (offsets) + sink idempotent (Parquet/Delta)}
+qui fournit la garantie~; le sink console ne sert qu'au débogage et reste hors
+de la chaîne de restitution.
+
+\subsection{Partie 6 : analyse de graphe}
+\label{sec:p6}
+
+\subsubsection{Construction du graphe (GraphFrames)}
+
+Les sommets sont les \chiffre{400} stations présentes à la fois dans le Silver
+et le référentiel~; les arêtes sont les trajets \code{ENDED} agrégés (source,
+destination, période). 161 trajets arrivant dans une station inconnue sont
+exclus (orphelines)~; 2\,076 boucles propres sont comptées à part.
+
+\begin{lstlisting}[language=Python]
+sommets=400  aretes=22656  (orphelines exclues=161, boucles=2076)
+allers-retours (a->b->a) : 15 588 paires
+boucles de 3 stations (a<b) : 449 773
+ASSERT OK : S-CAS-074 rang 1 des stations qui se vident
+ASSERT OK : boucle touristique Marrakech A->B->C->A retrouvee
+\end{lstlisting}
+
+\subsubsection{Schémas sommets et arêtes}
+
+À partir de la couche Silver, le graphe est construit selon le schéma
+suivant~:
+
+\begin{table}[htbp]
+\centering
+\caption{Schémas des DataFrames sommets et arêtes du graphe stations--trajets.}
+\label{tab:schema-graphe}
+\begin{tabularx}{\textwidth}{@{}lp{4.6cm}X@{}}
+\toprule
+\textbf{DataFrame} & \textbf{Colonnes} & \textbf{Description} \\
+\midrule
+\code{vertices} & \code{id}, \code{city}, \code{zone\_type}, \code{capacity} & une ligne par station présente dans le Silver et le référentiel (400) \\
+\code{edges} & \code{src}, \code{dst}, \code{trips}, \code{avg\_duration\_s}, \code{avg\_distance\_km}, \code{period} & couple de stations agrégé : nombre de trajets, durée et distance moyennes, période (matin/journée/soir/nuit/week-end) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Les arêtes orphelines (extrémité absente des sommets) sont exclues~; les
+boucles (\code{src == dst}) sont comptées à part. L'attribut \code{period}
+permet d'isoler les \textbf{flux pendulaires} (résidentiel $\rightarrow$
+affaires le matin, sens inverse le soir), scénario explicitement injecté par
+\code{producer.py}.
+
+\subsubsection{Motifs, soldes et PageRank}
+
+\begin{itemize}
+  \item Les motifs \code{g.find()} trouvent \chiffre{15\,588} paires
+  aller-retour (\code{A->B->A}) et \chiffre{449\,773} triangles.
+  \item Les \textbf{soldes nets} (entrées $-$ sorties) confirment le scénario de
+  drain~: \code{S-CAS-074} est la station qui se vide le plus ($-632$), devant
+  \code{S-MAR-002} ($-246$).
+  \item La \textbf{boucle touristique de Marrakech} apparaît avec 631 / 546 / 374
+  trajets sur ses trois arêtes.
+  \item \textbf{PageRank} (reset 0,15) est calculé sans colonne de poids,
+  comparable au GraphX.
+  \item Deux exports Parquet sont écrits dans
+  \code{lake/gold/graph\_analysis}~: \code{metrics} (degrés, soldes par
+  période, PageRank, composantes) et \code{corridors} (trajets moyens par arête
+  et période).
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=8.5cm]{graph_casablanca.png}
+\caption{Réseau de Casablanca : taille des stations $\propto$ PageRank, épaisseur des arêtes $\propto$ fréquentation.}
+\label{fig:graphe}
+\end{figure}
+
+\subsubsection{Stations sources et stations puits}
+
+Le solde net sépare le réseau en deux familles~: les stations \textbf{sources}
+qui se vident (réapprovisionnement) et les stations \textbf{puits} qui
+saturent (délestage). La table~\ref{tab:soldes} confronte les deux versants du
+même graphe de \chiffre{22\,656} arêtes.
+
+\begin{table}[htbp]
+\centering
+\caption{Soldes nets : dix stations qui se vident et dix qui saturent (boucles exclues).}
+\label{tab:soldes}
+\begin{tabular}{@{}lr@{\qquad\qquad}lr@{}}
+\toprule
+\multicolumn{2}{@{}l}{\textbf{Sources (se vident)}} & \multicolumn{2}{l@{}}{\textbf{Puits (saturent)}} \\
+\midrule
+\code{S-CAS-074} & $-632$ & \code{S-CAS-002} & $+224$ \\
+\code{S-MAR-002} & $-246$ & \code{S-CAS-135} & $+165$ \\
+\code{S-RAB-016} & $-219$ & \code{S-CAS-128} & $+160$ \\
+\code{S-CAS-050} & $-199$ & \code{S-MAR-004} & $+147$ \\
+\code{S-RAB-090} & $-198$ & \code{S-MAR-005} & $+145$ \\
+\code{S-CAS-134} & $-192$ & \code{S-MAR-001} & $+137$ \\
+\code{S-RAB-056} & $-192$ & \code{S-CAS-104} & $+136$ \\
+\code{S-TNG-045} & $-192$ & \code{S-RAB-001} & $+125$ \\
+\code{S-TNG-059} & $-184$ & \code{S-CAS-070} & $+122$ \\
+\code{S-CAS-009} & $-180$ & \code{S-CAS-127} & $+117$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Le solde \textbf{par période} (matin, journée, soir, nuit) précise quand la
+station se vide~: table~\ref{tab:periode}. La fenêtre de flux observée couvre
+les heures de journée et de soirée (aucun événement avant 11\,h)~; la période
+« matin » est donc vérifiée sur l'historique (section~\ref{sec:p6-requil}).
+
+\begin{table}[htbp]
+\centering
+\caption{Solde net par période (arrondi, signe $-$ = la station se vide).}
+\label{tab:periode}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\textbf{Station} & \textbf{Matin} & \textbf{Journée} & \textbf{Soir} & \textbf{Nuit} \\
+\midrule
+\code{S-CAS-074} (source) & $0$ & $-455$ & $-112$ & $-82$ \\
+\code{S-MAR-002} (source) & $0$ & $-245$ & $-51$ & $+63$ \\
+\code{S-RAB-056} (source) & $0$ & $-2$ & $-50$ & $-170$ \\
+\code{S-CAS-002} (puits)  & $0$ & $+173$ & $+59$ & $-8$ \\
+\code{S-CAS-135} (puits)  & $0$ & $+110$ & $+43$ & $+12$ \\
+\code{S-MAR-004} (puits)  & $0$ & $+133$ & $+24$ & $-10$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{GraphX (Scala)}
+
+Le même graphe est reconstruit en RDD GraphX (sommet = identifiant de station)
+puis traité par les API natives~: \code{degrees}, \code{pageRank},
+\code{connectedComponents} et \code{shortestPaths}. Résultats~:
+\chiffre{4 composantes connexes} (une par sous-réseau), plus courts chemins
+calculés vers deux gares de référence (\code{S-CAS-001} Casablanca et
+\code{S-RAB-001} Rabat), et \chiffre{2\,229 métriques} écrites dans
+\code{lake/gold/graph\_analysis/graphx\_metrics} (partitionnées
+\code{city}/\code{type}).
+
+Trois correctifs ont été nécessaires pour le REPL Scala~: encodage UTF-8
+(\code{LANG=C.UTF-8} + \code{-Dfile.encoding=UTF-8}), typage de
+\code{collectAsMap().toMap} (Map mutable vs immutable) et colonne \code{city}
+ambiguë après jointure.
+
+\begin{table}[htbp]
+\centering
+\caption{Comparaison GraphFrames et GraphX sur ce projet.}
+\label{tab:graphes}
+\begin{tabular}{@{}lp{6.4cm}p{6.2cm}@{}}
+\toprule
+\textbf{Critère} & \textbf{GraphFrames} & \textbf{GraphX} \\
+\midrule
+API & DataFrames (Python) & RDD orientés graph (Scala) \\
+Motifs & \code{g.find()} --- A$\rightarrow$B$\rightarrow$A, triangles & non fourni (filtrage manuel) \\
+Algorithmes & pageRank itératif & degrees, pageRank, CC, shortestPaths \\
+Notre usage & motifs, soldes, export Gold & composantes, références, métriques \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{Comparaison des deux analyses}
+
+\textbf{Mêmes données, mêmes degrés.} Les deux jobs lisent le même Silver et
+construisent le même graphe (400 sommets, 22\,656 arêtes non orientées
+doublées en \code{src}/\code{dst})~: les degrés calculés par
+\code{inDegrees}/\code{outDegrees} (GraphFrames) et par \code{degrees}
+(GraphX) coïncident donc station par station. Les écarts portent sur les
+algorithmes itératifs~:
+
+\begin{table}[htbp]
+\centering
+\caption{PageRank top~10 : GraphFrames (\code{tol=0,01}) vs GraphX (\code{tol=0,0001}).}
+\label{tab:pagerank}
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Rang} & \textbf{Station} & \textbf{GraphFrames} & \textbf{GraphX} \\
+\midrule
+1 & \code{S-CAS-002} (gare)     & 1,7052 & 1,7272 \\
+2 & \code{S-CAS-001} (gare)     & 1,6581 & 1,6835 \\
+3 & \code{S-CAS-005} (affaires) & 1,5702 & 1,5867 \\
+4 & \code{S-CAS-128} (commercial) & 1,5615 & 1,5804 \\
+5 & \code{S-MAR-001} (gare)     & 1,5608 & 1,5687 \\
+6 & \code{S-CAS-003} (gare)     & 1,5550 & 1,5735 \\
+7 & \code{S-CAS-070} (commercial) & 1,5398 & 1,5564 \\
+8 & \code{S-RAB-001} (gare)     & 1,5390 & 1,5315 \\
+9 & \code{S-RAB-002} (gare)     & 1,5326 & 1,5249 \\
+10 & \code{S-TNG-001} (gare)    & 1,5181 & 1,5308 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Les dix mêmes stations dominent dans les deux cas, avec un écart maximal de
+\chiffre{1,7~\%}~: GraphFrames s'arrête dès que le delta $<$ 0,01, GraphX
+continue jusqu'à 0,0001, d'où des valeurs légèrement plus hautes côté GraphX.
+Les rangs 5--6 et 8--10 s'inversent, sans changer le message métier.
+
+\textbf{Temps d'exécution.} Du démarrage du \code{spark-shell} à l'export
+Parquet (horodatages des logs et du \code{mc ls}), GraphFrames prend
+\chiffre{$\approx$19 min} (recherche des \chiffre{449\,773} motifs avec
+\code{g.find()}, PageRank, exports, rendu matplotlib) contre
+\chiffre{$\approx$8 min} pour GraphX (\code{degrees}, PageRank, composantes,
+plus courts chemins). L'écart vient surtout du moteur Python et de la
+recherche exhaustive de motifs, pas des algorithmes de graphe eux-mêmes.
+
+\textbf{Que mesure la centralité~?} Les dix stations dominantes sont des
+\textbf{gares} et des pôles d'affaires~: le PageRank mesure l'attractivité et
+le rôle de correspondance (on y arrive, on y revient), pas la fréquentation
+brute — \code{S-MAR-004}, 2\textsuperscript{e} par les degrés pondérés
+(1\,871 trajets), n'entre dans le top~10 qu'en neuvième position
+approximative. Limites~: graphe non pondéré, 4 composantes disjointes par
+ville (Casablanca 140, Rabat 90, Marrakech 90, Tanger 80 stations), soldes
+cumulés sur la fenêtre observée plutôt que sur un cycle hebdomadaire.
+
+\subsection{Recommandation de rééquilibrage}
+\label{sec:p6-requil}
+
+\subsubsection{Seuils explicites}
+
+\begin{description}
+  \item[Déficit critique] solde net $\le -150$ \textbf{ou} solde/capacité
+  $\le -8$~: 26 stations (Casablanca 10, Rabat 7, Tanger 5, Marrakech 4),
+  dont 9 avec un ratio $\le -8$.
+  \item[Surstock] solde net $\ge +100$ \textbf{ou} solde/capacité
+  $\ge +7$~: 19 stations (Casablanca 10, Marrakech 4, Rabat 3, Tanger 2),
+  dont 8 avec un ratio $\ge +7$.
+  \item[Axes de camion] corridors $\ge$ 40 trajets~: trio de Marrakech
+  (631/546/374) et axes de Tanger (48/46/43).
+  \item[Points de contrôle] les 10 stations du top PageRank (gares) servent
+  de dépôts de collecte~: leur solde reste positif ou proche de zéro.
+\end{description}
+
+\subsubsection{Liste motivée et couples source $\rightarrow$ cible}
+
+\begin{table}[htbp]
+\centering
+\caption{Plan de rééquilibrage proposé (couples source $\rightarrow$ cible, même ville).}
+\label{tab:requil}
+\begin{tabular}{@{}llrl@{}}
+\toprule
+\textbf{Cible à réapprovisionner} & \textbf{Ville} & \textbf{Solde} & \textbf{Source (solde)} \\
+\midrule
+\code{S-CAS-074} (résidentiel, drain critique) & Casablanca & $-632$ & \code{S-CAS-002} ($+224$), \code{S-CAS-135} ($+165$) \\
+\code{S-CAS-050} (affaires) & Casablanca & $-199$ & \code{S-CAS-128} ($+160$) \\
+\code{S-CAS-134} (affaires) & Casablanca & $-192$ & \code{S-CAS-104} ($+136$) \\
+\code{S-CAS-009} (université) & Casablanca & $-180$ & \code{S-CAS-070} ($+122$) \\
+\code{S-MAR-002} (tourisme) & Marrakech & $-246$ & \code{S-MAR-004} ($+147$), \code{S-MAR-005} ($+145$) \\
+\code{S-RAB-016} (affaires) & Rabat & $-219$ & \code{S-RAB-001} ($+125$) \\
+\code{S-RAB-090} (affaires) & Rabat & $-198$ & \code{S-RAB-001} ($+125$) \\
+\code{S-RAB-056} (affaires) & Rabat & $-192$ & \code{S-RAB-001} ($+125$) \\
+\code{S-TNG-045} (affaires) & Tanger & $-192$ & \code{S-TNG-020} ($+110$) \\
+\code{S-TNG-059} (affaires) & Tanger & $-184$ & \code{S-TNG-020} ($+110$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{Vérification des scénarios injectés}
+
+\begin{itemize}
+  \item \textbf{Station qui se vide}~: \code{S-CAS-074} (résidentiel, 20
+  bornes) est rang 1 des soldes négatifs (\texttt{ASSERT OK})~; ratio
+  $-632/20 = -31,6$, bien au-delà du seuil de déficit critique.
+  \item \textbf{Boucle touristique}~: \code{S-MAR-002 $\rightarrow$ 004
+  $\rightarrow$ 005 $\rightarrow$ 002} retrouvée avec 631 / 546 / 374 trajets
+  (\texttt{ASSERT OK})~; \code{S-MAR-002} se vide pendant que \code{004}/
+  \code{005} saturent~: le camion restitue dans le sens inverse de la boucle.
+  \item \textbf{Flux pendulaires}~: sur l'historique, matin résidentiel
+  $\rightarrow$ travail \chiffre{1\,889} trajets contre \chiffre{51} en sens
+  inverse, soir travail $\rightarrow$ résidentiel \chiffre{1\,883} contre
+  \chiffre{230}~: le sens unique est bien injecté. Côté flux (11\,h--21\,h),
+  le soir confirme le déséquilibre (4\,867 vs 1\,262).
+\end{itemize}
+
+% ==========================================================================
+\section{Résultats consolidés}
+\label{sec:res}
+
+\begin{table}[htbp]
+\centering
+\caption{Bilan chiffré des six parties du projet.}
+\label{tab:bilan}
+\begin{tabularx}{\textwidth}{@{}lp{8.6cm}X@{}}
+\toprule
+\textbf{Partie} & \textbf{Résultat} & \textbf{Temps} \\
+\midrule
+1 --- Cluster & Spark 3.5.6, master \code{spark://spark-master:7077}, 2 workers ALIVE, 4 cœurs & --- \\
+2 --- RDD & 15\,918 ENDED, CA total 276\,653,94 MAD, top 5 dominé par Marrakech & 13,2 s \\
+3 --- Spark SQL & DataFrame == SQL, UDF == \code{when}, BroadcastHashJoin, Parquet 4 partitions dans MinIO & 59,3 s \\
+4 --- Streaming & Micro-batches console + Bronze JSON dans \code{lake/bronze/trips\_raw} & $\sim$90 s \\
+5 --- Pipeline & Silver 255\,092 lignes, Gold Delta 19 lignes, 3 fenêtres, reprise offsets sans perte & $\sim$150 s \\
+6 --- Graphes & GraphFrames : 400 sommets / 22\,656 arêtes, 2 asserts ; GraphX : 4 composantes (une par ville), 2\,229 métriques & 19 min (GF) / 8 min (GX) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Les assertions des six parties passent toutes~: CA DataFrame $=$ CA SQL,
+UDF $=$ \code{when}, \code{ASSERT OK : silver=255092 lignes, gold=19 lignes},
+drain \code{S-CAS-074} en tête, boucle touristique retrouvée, 2\,229 métriques
+GraphX.
+
+% ==========================================================================
+\section{Défis de développement et retour d'expérience}
+\label{sec:defis}
+
+Cinq incidents racines, tous documentés dans \code{docs/01 - Journal.md}~:
+
+\begin{enumerate}
+  \item \textbf{Images Docker indisponibles~:} bascule de \code{bitnami/*}
+  (retirées de Docker Hub) vers \code{bitnamilegacy/*}.
+  \item \textbf{Kafka KRaft ne démarrait pas~:} correctif
+  \code{controller.quorum.voters=0@kafka:9093}, topic \code{trips} à 3
+  partitions.
+  \item \textbf{Ivy et UGI Hadoop en échec~:} pas d'entrée \code{passwd} pour
+  l'uid 1001 ; solution \code{user: root}.
+  \item \textbf{Mémoire hôte saturée (7,4 Go)~:} réglages de la
+  section~\ref{sec:mem}.
+  \item \textbf{GraphX silencieusement faux~:} encodage UTF-8 du REPL,
+  \code{collectAsMap()} mutable vs immutable, colonne \code{city} ambiguë.
+\end{enumerate}
+
+Commandes complètes~: \code{README.md} et \code{docs/PLAN-Jalon*.md} ;
+scripts sources dans \code{src/}.
+
+% ==========================================================================
+\section{Conclusion et perspectives}
+\label{sec:concl}
+
+Ce projet a permis de maîtriser, de bout en bout, les briques d'une plateforme
+Big Data moderne~: cluster Spark standalone et RDD (lineage, shuffle, cache,
+tolérance aux pannes), SQL optimisé (Catalyst, Tungsten, BroadcastHashJoin,
+UDF vs natif), stockage objet à trois couches, ingestion Kafka temps réel
+(watermark, fenêtres tumbling/sliding/session, Delta versionné), reprise sans
+perte (exactement-une-fois) et analyse du réseau sous deux API de graphe. Les
+limites sont \textbf{matérielles} (7,4~Go) plutôt que fonctionnelles~: tous les
+objectifs de l'énoncé sont atteints et toutes les assertions passent
+(section~\ref{sec:mem} pour les réglages). Prolongements~: cloud managé
+(Databricks), tableau de bord temps réel sur les fenêtres Gold, Delta en
+production (compaction, \code{OPTIMIZE}) et modèles prédictifs de demande.
+
+\end{document}

@@ -6,3 +6,11 @@ data/
 docs/.obsidian/workspace*
 docs/.trash/
 .DS_Store
+docs/rapport/_p*.png
+*.aux
+*.log
+*.out
+*.toc
+docs/rapport/pass*.log
+docs/rapport/explain_extrait.txt
+

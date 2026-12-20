@@ -87,4 +87,95 @@ Démarrer le moteur Docker, `docker compose up -d`, vérifier Master UI (2 worke
 
 **Reste à faire** : captures d'écran (Master UI, MinIO, DAG, `explain`, `mc ls`), puis commit Git.
 
+## 2026-11-23
+
+### Étape 9 — Constat d'état réel
+
+- `docker compose ps` → **KO** : le moteur Docker Desktop est arrêté
+  (`npipe:////./pipe/dockerDesktopLinuxEngine` absent). Relance : `Start-Process "C:\Program Files\Docker\Docker\Docker Desktop.exe"`.
+- Git réel (diffère du contexte annoncé) : branche **`main`**, **1 commit**
+  `65bacaa` déjà poussé sur `origin` (HTTPS), `main` à jour avec `origin/main`.
+- Working tree : `REPORT.md` modifié (chiffres de stages) + `docs/rapport/` non suivi.
+
+### Étape 10 — Vault complété
+
+- Créés : [[PLAN-Jalon]] (plan daté, commandes exactes, états) et [[Git]].
+- Mis à jour : ce journal, [[06 - Captures à faire]] (états réels),
+  [[Pedali - Accueil]] (liens), `README.md` (stages P2 = 18, cases cochées),
+  `02 - Environnement.md` (Docker installé), `.gitignore` (`docs/rapport/_p*.png`).
+
+### Étape 11 — Captures : ce qui manque encore
+
+Présentes : `captures/Master UI.jpg`, `MinIO.jpg`, `Spark UI (DAG + stages).jpg`,
+`job dag visualisation.jpg`, `stages.jpg` (+ `docs/captures/part2_*.png`).
+
+Manquantes (pas inventées) : capture `explain(True)` (seul l'extrait texte
+`docs/rapport/explain_extrait.txt` existe), capture `mc ls --recursive local/lake`,
+capture topic Kafka 3 partitions, DAG/stages de la **Partie 3** (à confirmer).
+
+### Étape 12 — Rapport : aucun rebuild nécessaire
+
+`build_rapport.py` (21h57) est déjà postérieur à la correction de `REPORT.md` (21h54)
+et contient les bons chiffres. Vérification PyMuPDF : **7 pages**, logo EMSI sur la
+page 1, mentions « 18 stages / 14 ex » présentes. Rendus : `docs/rapport/_p1..7.png`.
+
+### Prochaine étape
+
+Relancer Docker Desktop, captures manquantes, puis commit/push (commandes dans [[PLAN-Jalon]]).
+
+<!-- prochaine entrée ici -->
+
+## 2026-11-24
+
+### Étape 13 — P5 exécuté de bout en bout
+
+- Causes racines des échecs précédents corrigées : watermark 10 min (état borné),
+  `spark.sql.shuffle.partitions=8` (au lieu de 200 figés dans l'ancien checkpoint),
+  **1 seul exécutant 768 Mo** (2×512 faisaient tomber le consumer Kafka),
+  `maxOffsetsPerTrigger=20000`, 30 s de grâce avant l'arrêt.
+- Optimisations RAM du `docker-compose.yml` (validation utilisateur « go ») :
+  Kafka `mem_limit 1 Go` + heap 512 Mo, MinIO `GOMEMLIMIT 400MiB` + `mem_limit 600 Mo`,
+  Jupyter en profile `notebook`.
+- **Résultat** : `ASSERT OK : silver=255092 lignes, gold=19 lignes` — tableau KPI
+  (20 lignes), consoles sliding Batch 10 / session Batch 8, DESCRIBE HISTORY
+  (versions 0 et 1). Log : `/tmp/part5.log` du conteneur, copie dans le rapport.
+
+### Étape 14 — Démo de reprise (énoncé §3.5.2-6/7)
+
+- Producteur relancé **dans le conteneur spark-master** (le wslrelay hôte est cassé :
+  ports publiés qui n'acheminent plus), `kafka-python 3.0.13` installé dedans.
+- Offsets checkpoints AVANT → APRES : silver 86 844 → 93 524, session 66 803 → 73 482
+  (backlog des 2 min consommé sans perte) ; gold/sliding stables (batch non committé).
+- `kafka-consumer-groups.sh --list` → **vide** : Spark lit Kafka en accès direct et
+  gère ses offsets dans son checkpoint — point clé de l'explication exactly-once du
+  rapport. Captures : `reprise_offsets_AVANT/APRES_*.txt`, `reprise_demo_RESUME.txt`.
+
+### Étape 15 — P6 GraphFrames + GraphX (ASSERT OK)
+
+- **GraphFrames** (`local[2]`, 1 JVM 512 Mo — le cluster spawnait 2 exécutants OOM) :
+  400 sommets / 22 656 arêtes, 15 588 aller-retours, 449 773 boucles de 3,
+  **ASSERT S-CAS-074 rang 1** des stations qui se vident, **ASSERT boucle touristique**
+  Marrakech (631/546/374), PageRank, exports `gold/graph_analysis/{metrics,corridors}`,
+  PNG `docs/captures/graph_casablanca.png`. Fix : jointure `pr×vertices` redondante
+  (`city` ambigu).
+- **GraphX** : 3 correctifs — encodage (`LANG=C.UTF-8` + `-Dfile.encoding=UTF-8`,
+  le REPL mourait en lue le `.scala`), `collectAsMap().toMap` (Map mutable vs
+  immutable), `silver("city")` après jointure (city ambigu).
+  Résultat : **4 composantes**, refs S-CAS-001/S-RAB-001,
+  **ASSERT OK : 2 229 métriques** dans `graphx_metrics`.
+- Logs : `docs/captures/part6_graphframes_console.log`, `part6_graphx_console.log`.
+
+### Étape 16 — Rapport Jalon 2
+
+- `docs/rapport/build_rapport2.py` → DOCX → export COM Word →
+  **`Rapport_Jalon2_Pedali.pdf` = 6 pages** (≤ 10 ✓) : architecture+optimisations RAM,
+  P4, P5 (KPI + HISTORY), reprise + exactly-once (§3.5.2-7), GraphFrames/GraphX,
+  tableau de validation, commandes de reproduction.
+- PLAN-Jalon2 mis à jour (cases §4.1 cochées), `mc_ls_lake.txt` capturé.
+
+### Reste à faire
+
+README (versions + lancement P4-P6), captures écran utilisateur (onglet Streaming UI,
+Master UI live), commandes git fournies à l'utilisateur, préparation soutenance 10 min.
+
 <!-- prochaine entrée ici -->

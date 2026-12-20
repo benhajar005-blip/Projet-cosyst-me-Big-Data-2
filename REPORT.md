@@ -48,9 +48,9 @@ les paires sont repartitionnées par clé (hash) pour que toutes les valeurs d'u
 arrivent sur le même reducer. Un stage est coupé à chaque frontière de shuffle ; la Spark UI
 montre ces stages et le volume `Shuffle Read/Write`.
 
-Mesuré via l'API de la Spark UI (`localhost:4040`) : **Partie 2 = 4 jobs, 5 stages**
-(1 stage sauté par réutilisation du cache) ; **Partie 3 = 13 jobs, 23 stages**
-(dont 9 sautés par réutilisation des mêmes agrégats).
+Mesuré dans la Spark UI : **Partie 2 = 18 stages** (14 exécutés, 4 sautés par
+réutilisation du cache) ; **Partie 3 = 13 jobs / 23 stages** (dont 9 sautés par
+réutilisation des mêmes agrégats).
 
 ### Lineage et tolérance aux pannes
 

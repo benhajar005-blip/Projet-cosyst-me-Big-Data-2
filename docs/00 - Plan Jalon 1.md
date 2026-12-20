@@ -51,9 +51,9 @@ pedali/
 
 - [x] `docker compose up -d` (master + 2 workers + kafka + minio)
 - [x] Bucket `lake` + préfixes, topic `trips` (3 partitions)
-- [ ] Partie 1 : capture **Master UI :8080 avec 2 workers ALIVE** (mesure OK, capture à faire)
+- [ ] Partie 1 : capture **Master UI :8080 avec 2 workers ALIVE** → ✅ faite le 22/11 (`captures/Master UI.jpg`)
 - [x] `mc cp` historique vers `lake/bronze/history/`
-- [ ] Partie 2 : capture **DAG + stages** (exécution OK 13,2 s, capture à faire)
+- [ ] Partie 2 : capture **DAG + stages** → ✅ faite le 22/11 (`captures/stages.jpg`, `job dag visualisation.jpg`)
 - [x] Partie 3 : `explain(True)` obtenu, `mc ls --recursive local/lake/` vérifié, Parquet Silver écrit
 - [x] `REPORT.md` : Driver/Executors/Cluster Manager/SparkContext, 2 limites MapReduce, lineage + shuffle, Catalyst, UDF vs `when`, RDD vs DataFrame
 

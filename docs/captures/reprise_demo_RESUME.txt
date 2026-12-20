@@ -1,0 +1,12 @@
+﻿=== DEMO REPRISE (enonce 3.5.2-6) - 2026-11-24 21:08 ===
+Sequence : arret P5 -> producteur tourne 2 min (2670+ evenements) -> redemarrage P5 (90s)
+Offsets checkpoints (reprise prouvee, sans perte) :
+  silver   : 86844 -> 93524 (par partition, repris au dernier offset committé)
+  session  : 66803 -> 73482
+  gold     : 20043 (stable - batch en cours non committé à l'arret, pas de re-execution)
+  sliding  : 80167 (stable, idem)
+kafka-consumer-groups.sh --list : VIDE
+  -> Spark utilise l'acces direct (assign), pas les consumer groups Kafka ;
+     la reprise vient du checkpoint S3 (checkpoints/<requete>/offsets/), pas de Kafka.
+Comptage : silver=255092 lignes, gold=19 lignes (ASSERT OK du run precedent)
+Fichiers : reprise_offsets_AVANT_2026-11-24_2052.txt / reprise_offsets_APRES_*.txt

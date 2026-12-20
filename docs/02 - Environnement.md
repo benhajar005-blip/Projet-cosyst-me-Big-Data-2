@@ -17,7 +17,7 @@ Retour : [[Pedali - Accueil]] · Plan : [[00 - Plan Jalon 1]]
 | PySpark | 3.5.9 (local) |
 | WSL | WSL2, distro par défaut Kali |
 | Git | 2.55.0 |
-| Docker | **absent au départ** — installation en Phase 0 |
+| Docker | **Docker Desktop 4.100.0** (installé en Phase 0, 22/11) — CLI `docker 29.9.3` / `compose v5.7.1` |
 
 ## Données fournies
 
