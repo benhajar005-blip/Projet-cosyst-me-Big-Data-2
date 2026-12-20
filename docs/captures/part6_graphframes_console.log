@@ -1,0 +1,340 @@
+:: loading settings :: url = jar:file:/opt/bitnami/spark/jars/ivy-2.5.1.jar!/org/apache/ivy/core/settings/ivysettings.xml
+Ivy Default Cache set to: /root/.ivy2/cache
+The jars for the packages stored in: /root/.ivy2/jars
+graphframes#graphframes added as a dependency
+org.apache.hadoop#hadoop-aws added as a dependency
+com.amazonaws#aws-java-sdk-bundle added as a dependency
+:: resolving dependencies :: org.apache.spark#spark-submit-parent-fa1b9a93-60e4-41d9-a7be-e3e105989cd7;1.0
+	confs: [default]
+	found graphframes#graphframes;0.8.3-spark3.5-s_2.12 in spark-packages
+	found org.slf4j#slf4j-api;1.7.16 in central
+	found org.apache.hadoop#hadoop-aws;3.3.4 in central
+	found com.amazonaws#aws-java-sdk-bundle;1.12.262 in central
+	found org.wildfly.openssl#wildfly-openssl;1.0.7.Final in central
+:: resolution report :: resolve 4139ms :: artifacts dl 91ms
+	:: modules in use:
+	com.amazonaws#aws-java-sdk-bundle;1.12.262 from central in [default]
+	graphframes#graphframes;0.8.3-spark3.5-s_2.12 from spark-packages in [default]
+	org.apache.hadoop#hadoop-aws;3.3.4 from central in [default]
+	org.slf4j#slf4j-api;1.7.16 from central in [default]
+	org.wildfly.openssl#wildfly-openssl;1.0.7.Final from central in [default]
+	---------------------------------------------------------------------
+	|                  |            modules            ||   artifacts   |
+	|       conf       | number| search|dwnlded|evicted|| number|dwnlded|
+	---------------------------------------------------------------------
+	|      default     |   5   |   0   |   0   |   0   ||   5   |   0   |
+	---------------------------------------------------------------------
+:: retrieving :: org.apache.spark#spark-submit-parent-fa1b9a93-60e4-41d9-a7be-e3e105989cd7
+	confs: [default]
+	0 artifacts copied, 5 already retrieved (0kB/42ms)
+26/11/24 21:14:02 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/11/24 21:14:21 INFO SparkContext: Running Spark version 3.5.6
+26/11/24 21:14:21 INFO SparkContext: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/11/24 21:14:21 INFO SparkContext: Java version 17.0.15
+26/11/24 21:14:21 INFO ResourceUtils: ==============================================================
+26/11/24 21:14:21 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/11/24 21:14:21 INFO ResourceUtils: ==============================================================
+26/11/24 21:14:21 INFO SparkContext: Submitted application: Pedali Part6 GraphFrames
+26/11/24 21:14:21 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/11/24 21:14:22 INFO ResourceProfile: Limiting resource is cpu
+26/11/24 21:14:22 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/11/24 21:14:22 INFO SecurityManager: Changing view acls to: root,spark
+26/11/24 21:14:22 INFO SecurityManager: Changing modify acls to: root,spark
+26/11/24 21:14:22 INFO SecurityManager: Changing view acls groups to: 
+26/11/24 21:14:22 INFO SecurityManager: Changing modify acls groups to: 
+26/11/24 21:14:22 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: root, spark; groups with view permissions: EMPTY; users with modify permissions: root, spark; groups with modify permissions: EMPTY
+26/11/24 21:14:27 INFO Utils: Successfully started service 'sparkDriver' on port 33377.
+26/11/24 21:14:27 INFO SparkEnv: Registering MapOutputTracker
+26/11/24 21:14:28 INFO SparkEnv: Registering BlockManagerMaster
+26/11/24 21:14:28 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/11/24 21:14:28 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/11/24 21:14:28 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/11/24 21:14:28 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-35b34e68-fb3e-4768-98e4-c1c09a045d8b
+26/11/24 21:14:28 INFO MemoryStore: MemoryStore started with capacity 127.2 MiB
+26/11/24 21:14:29 INFO SparkEnv: Registering OutputCommitCoordinator
+26/11/24 21:14:30 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/11/24 21:14:30 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/11/24 21:14:30 INFO SparkContext: Added JAR file:///root/.ivy2/jars/graphframes_graphframes-0.8.3-spark3.5-s_2.12.jar at spark://d20150e810fa:33377/jars/graphframes_graphframes-0.8.3-spark3.5-s_2.12.jar with timestamp 1795554861703
+26/11/24 21:14:30 INFO SparkContext: Added JAR file:///root/.ivy2/jars/org.apache.hadoop_hadoop-aws-3.3.4.jar at spark://d20150e810fa:33377/jars/org.apache.hadoop_hadoop-aws-3.3.4.jar with timestamp 1795554861703
+26/11/24 21:14:30 INFO SparkContext: Added JAR file:///root/.ivy2/jars/com.amazonaws_aws-java-sdk-bundle-1.12.262.jar at spark://d20150e810fa:33377/jars/com.amazonaws_aws-java-sdk-bundle-1.12.262.jar with timestamp 1795554861703
+26/11/24 21:14:30 INFO SparkContext: Added JAR file:///root/.ivy2/jars/org.slf4j_slf4j-api-1.7.16.jar at spark://d20150e810fa:33377/jars/org.slf4j_slf4j-api-1.7.16.jar with timestamp 1795554861703
+26/11/24 21:14:30 INFO SparkContext: Added JAR file:///root/.ivy2/jars/org.wildfly.openssl_wildfly-openssl-1.0.7.Final.jar at spark://d20150e810fa:33377/jars/org.wildfly.openssl_wildfly-openssl-1.0.7.Final.jar with timestamp 1795554861703
+26/11/24 21:14:30 INFO SparkContext: Added file file:///root/.ivy2/jars/graphframes_graphframes-0.8.3-spark3.5-s_2.12.jar at file:///root/.ivy2/jars/graphframes_graphframes-0.8.3-spark3.5-s_2.12.jar with timestamp 1795554861703
+26/11/24 21:14:30 INFO Utils: Copying /root/.ivy2/jars/graphframes_graphframes-0.8.3-spark3.5-s_2.12.jar to /tmp/spark-502318f1-5af5-4fa1-b822-c26087834ed0/userFiles-98dbceb7-dad1-4f32-a8ce-1e1709598e6f/graphframes_graphframes-0.8.3-spark3.5-s_2.12.jar
+26/11/24 21:14:31 INFO SparkContext: Added file file:///root/.ivy2/jars/org.apache.hadoop_hadoop-aws-3.3.4.jar at file:///root/.ivy2/jars/org.apache.hadoop_hadoop-aws-3.3.4.jar with timestamp 1795554861703
+26/11/24 21:14:31 INFO Utils: Copying /root/.ivy2/jars/org.apache.hadoop_hadoop-aws-3.3.4.jar to /tmp/spark-502318f1-5af5-4fa1-b822-c26087834ed0/userFiles-98dbceb7-dad1-4f32-a8ce-1e1709598e6f/org.apache.hadoop_hadoop-aws-3.3.4.jar
+26/11/24 21:14:31 INFO SparkContext: Added file file:///root/.ivy2/jars/com.amazonaws_aws-java-sdk-bundle-1.12.262.jar at file:///root/.ivy2/jars/com.amazonaws_aws-java-sdk-bundle-1.12.262.jar with timestamp 1795554861703
+26/11/24 21:14:31 INFO Utils: Copying /root/.ivy2/jars/com.amazonaws_aws-java-sdk-bundle-1.12.262.jar to /tmp/spark-502318f1-5af5-4fa1-b822-c26087834ed0/userFiles-98dbceb7-dad1-4f32-a8ce-1e1709598e6f/com.amazonaws_aws-java-sdk-bundle-1.12.262.jar
+26/11/24 21:15:16 INFO SparkContext: Added file file:///root/.ivy2/jars/org.slf4j_slf4j-api-1.7.16.jar at file:///root/.ivy2/jars/org.slf4j_slf4j-api-1.7.16.jar with timestamp 1795554861703
+26/11/24 21:15:16 INFO Utils: Copying /root/.ivy2/jars/org.slf4j_slf4j-api-1.7.16.jar to /tmp/spark-502318f1-5af5-4fa1-b822-c26087834ed0/userFiles-98dbceb7-dad1-4f32-a8ce-1e1709598e6f/org.slf4j_slf4j-api-1.7.16.jar
+26/11/24 21:15:16 INFO SparkContext: Added file file:///root/.ivy2/jars/org.wildfly.openssl_wildfly-openssl-1.0.7.Final.jar at file:///root/.ivy2/jars/org.wildfly.openssl_wildfly-openssl-1.0.7.Final.jar with timestamp 1795554861703
+26/11/24 21:15:16 INFO Utils: Copying /root/.ivy2/jars/org.wildfly.openssl_wildfly-openssl-1.0.7.Final.jar to /tmp/spark-502318f1-5af5-4fa1-b822-c26087834ed0/userFiles-98dbceb7-dad1-4f32-a8ce-1e1709598e6f/org.wildfly.openssl_wildfly-openssl-1.0.7.Final.jar
+26/11/24 21:15:17 INFO Executor: Starting executor ID driver on host d20150e810fa
+26/11/24 21:15:17 INFO Executor: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/11/24 21:15:17 INFO Executor: Java version 17.0.15
+26/11/24 21:15:17 INFO Executor: Starting executor with user classpath (userClassPathFirst = false): ''
+26/11/24 21:15:17 INFO Executor: Created or updated repl class loader org.apache.spark.util.MutableURLClassLoader@7a2c6d5 for default.
+26/11/24 21:15:17 INFO Executor: Fetching file:///root/.ivy2/jars/org.apache.hadoop_hadoop-aws-3.3.4.jar with timestamp 1795554861703
+26/11/24 21:15:17 INFO Utils: /root/.ivy2/jars/org.apache.hadoop_hadoop-aws-3.3.4.jar has been previously copied to /tmp/spark-502318f1-5af5-4fa1-b822-c26087834ed0/userFiles-98dbceb7-dad1-4f32-a8ce-1e1709598e6f/org.apache.hadoop_hadoop-aws-3.3.4.jar
+26/11/24 21:15:17 INFO Executor: Fetching file:///root/.ivy2/jars/com.amazonaws_aws-java-sdk-bundle-1.12.262.jar with timestamp 1795554861703
+26/11/24 21:15:18 INFO Utils: /root/.ivy2/jars/com.amazonaws_aws-java-sdk-bundle-1.12.262.jar has been previously copied to /tmp/spark-502318f1-5af5-4fa1-b822-c26087834ed0/userFiles-98dbceb7-dad1-4f32-a8ce-1e1709598e6f/com.amazonaws_aws-java-sdk-bundle-1.12.262.jar
+26/11/24 21:15:18 INFO Executor: Fetching file:///root/.ivy2/jars/graphframes_graphframes-0.8.3-spark3.5-s_2.12.jar with timestamp 1795554861703
+26/11/24 21:15:18 INFO Utils: /root/.ivy2/jars/graphframes_graphframes-0.8.3-spark3.5-s_2.12.jar has been previously copied to /tmp/spark-502318f1-5af5-4fa1-b822-c26087834ed0/userFiles-98dbceb7-dad1-4f32-a8ce-1e1709598e6f/graphframes_graphframes-0.8.3-spark3.5-s_2.12.jar
+26/11/24 21:15:18 INFO Executor: Fetching file:///root/.ivy2/jars/org.slf4j_slf4j-api-1.7.16.jar with timestamp 1795554861703
+26/11/24 21:15:18 INFO Utils: /root/.ivy2/jars/org.slf4j_slf4j-api-1.7.16.jar has been previously copied to /tmp/spark-502318f1-5af5-4fa1-b822-c26087834ed0/userFiles-98dbceb7-dad1-4f32-a8ce-1e1709598e6f/org.slf4j_slf4j-api-1.7.16.jar
+26/11/24 21:15:18 INFO Executor: Fetching file:///root/.ivy2/jars/org.wildfly.openssl_wildfly-openssl-1.0.7.Final.jar with timestamp 1795554861703
+26/11/24 21:15:18 INFO Utils: /root/.ivy2/jars/org.wildfly.openssl_wildfly-openssl-1.0.7.Final.jar has been previously copied to /tmp/spark-502318f1-5af5-4fa1-b822-c26087834ed0/userFiles-98dbceb7-dad1-4f32-a8ce-1e1709598e6f/org.wildfly.openssl_wildfly-openssl-1.0.7.Final.jar
+26/11/24 21:15:18 INFO Executor: Fetching spark://d20150e810fa:33377/jars/org.wildfly.openssl_wildfly-openssl-1.0.7.Final.jar with timestamp 1795554861703
+26/11/24 21:15:19 INFO TransportClientFactory: Successfully created connection to d20150e810fa/172.18.0.3:33377 after 177 ms (0 ms spent in bootstraps)
+26/11/24 21:15:19 INFO Utils: Fetching spark://d20150e810fa:33377/jars/org.wildfly.openssl_wildfly-openssl-1.0.7.Final.jar to /tmp/spark-502318f1-5af5-4fa1-b822-c26087834ed0/userFiles-98dbceb7-dad1-4f32-a8ce-1e1709598e6f/fetchFileTemp2369661499907997059.tmp
+26/11/24 21:15:20 INFO Utils: /tmp/spark-502318f1-5af5-4fa1-b822-c26087834ed0/userFiles-98dbceb7-dad1-4f32-a8ce-1e1709598e6f/fetchFileTemp2369661499907997059.tmp has been previously copied to /tmp/spark-502318f1-5af5-4fa1-b822-c26087834ed0/userFiles-98dbceb7-dad1-4f32-a8ce-1e1709598e6f/org.wildfly.openssl_wildfly-openssl-1.0.7.Final.jar
+26/11/24 21:15:20 INFO Executor: Adding file:/tmp/spark-502318f1-5af5-4fa1-b822-c26087834ed0/userFiles-98dbceb7-dad1-4f32-a8ce-1e1709598e6f/org.wildfly.openssl_wildfly-openssl-1.0.7.Final.jar to class loader default
+26/11/24 21:15:20 INFO Executor: Fetching spark://d20150e810fa:33377/jars/org.slf4j_slf4j-api-1.7.16.jar with timestamp 1795554861703
+26/11/24 21:15:20 INFO Utils: Fetching spark://d20150e810fa:33377/jars/org.slf4j_slf4j-api-1.7.16.jar to /tmp/spark-502318f1-5af5-4fa1-b822-c26087834ed0/userFiles-98dbceb7-dad1-4f32-a8ce-1e1709598e6f/fetchFileTemp6057247403893014456.tmp
+26/11/24 21:15:20 INFO Utils: /tmp/spark-502318f1-5af5-4fa1-b822-c26087834ed0/userFiles-98dbceb7-dad1-4f32-a8ce-1e1709598e6f/fetchFileTemp6057247403893014456.tmp has been previously copied to /tmp/spark-502318f1-5af5-4fa1-b822-c26087834ed0/userFiles-98dbceb7-dad1-4f32-a8ce-1e1709598e6f/org.slf4j_slf4j-api-1.7.16.jar
+26/11/24 21:15:20 INFO Executor: Adding file:/tmp/spark-502318f1-5af5-4fa1-b822-c26087834ed0/userFiles-98dbceb7-dad1-4f32-a8ce-1e1709598e6f/org.slf4j_slf4j-api-1.7.16.jar to class loader default
+26/11/24 21:15:20 INFO Executor: Fetching spark://d20150e810fa:33377/jars/com.amazonaws_aws-java-sdk-bundle-1.12.262.jar with timestamp 1795554861703
+26/11/24 21:15:20 INFO Utils: Fetching spark://d20150e810fa:33377/jars/com.amazonaws_aws-java-sdk-bundle-1.12.262.jar to /tmp/spark-502318f1-5af5-4fa1-b822-c26087834ed0/userFiles-98dbceb7-dad1-4f32-a8ce-1e1709598e6f/fetchFileTemp5994704990309608513.tmp
+26/11/24 21:15:31 INFO Executor: Told to re-register on heartbeat
+26/11/24 21:15:31 INFO BlockManager: BlockManager null re-registering with master
+26/11/24 21:15:31 INFO BlockManagerMaster: Registering BlockManager null
+26/11/24 21:15:31 ERROR Inbox: Ignoring error
+java.lang.NullPointerException: Cannot invoke "org.apache.spark.storage.BlockManagerId.executorId()" because "idWithoutTopologyInfo" is null
+	at org.apache.spark.storage.BlockManagerMasterEndpoint.org$apache$spark$storage$BlockManagerMasterEndpoint$$register(BlockManagerMasterEndpoint.scala:677)
+	at org.apache.spark.storage.BlockManagerMasterEndpoint$$anonfun$receiveAndReply$1.applyOrElse(BlockManagerMasterEndpoint.scala:133)
+	at org.apache.spark.rpc.netty.Inbox.$anonfun$process$1(Inbox.scala:103)
+	at org.apache.spark.rpc.netty.Inbox.safelyCall(Inbox.scala:213)
+	at org.apache.spark.rpc.netty.Inbox.process(Inbox.scala:100)
+	at org.apache.spark.rpc.netty.MessageLoop.org$apache$spark$rpc$netty$MessageLoop$$receiveLoop(MessageLoop.scala:75)
+	at org.apache.spark.rpc.netty.MessageLoop$$anon$1.run(MessageLoop.scala:41)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.base/java.lang.Thread.run(Unknown Source)
+26/11/24 21:15:31 WARN Executor: Issue communicating with driver in heartbeater
+org.apache.spark.SparkException: Exception thrown in awaitResult: 
+	at org.apache.spark.util.SparkThreadUtils$.awaitResult(SparkThreadUtils.scala:56)
+	at org.apache.spark.util.ThreadUtils$.awaitResult(ThreadUtils.scala:310)
+	at org.apache.spark.rpc.RpcTimeout.awaitResult(RpcTimeout.scala:75)
+	at org.apache.spark.rpc.RpcEndpointRef.askSync(RpcEndpointRef.scala:101)
+	at org.apache.spark.rpc.RpcEndpointRef.askSync(RpcEndpointRef.scala:85)
+	at org.apache.spark.storage.BlockManagerMaster.registerBlockManager(BlockManagerMaster.scala:80)
+	at org.apache.spark.storage.BlockManager.reregister(BlockManager.scala:642)
+	at org.apache.spark.executor.Executor.reportHeartBeat(Executor.scala:1240)
+	at org.apache.spark.executor.Executor.$anonfun$heartbeater$1(Executor.scala:296)
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.java:23)
+	at org.apache.spark.util.Utils$.logUncaughtExceptions(Utils.scala:1928)
+	at org.apache.spark.Heartbeater$$anon$1.run(Heartbeater.scala:46)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Unknown Source)
+	at java.base/java.util.concurrent.FutureTask.runAndReset(Unknown Source)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.base/java.lang.Thread.run(Unknown Source)
+Caused by: java.lang.NullPointerException: Cannot invoke "org.apache.spark.storage.BlockManagerId.executorId()" because "idWithoutTopologyInfo" is null
+	at org.apache.spark.storage.BlockManagerMasterEndpoint.org$apache$spark$storage$BlockManagerMasterEndpoint$$register(BlockManagerMasterEndpoint.scala:677)
+	at org.apache.spark.storage.BlockManagerMasterEndpoint$$anonfun$receiveAndReply$1.applyOrElse(BlockManagerMasterEndpoint.scala:133)
+	at org.apache.spark.rpc.netty.Inbox.$anonfun$process$1(Inbox.scala:103)
+	at org.apache.spark.rpc.netty.Inbox.safelyCall(Inbox.scala:213)
+	at org.apache.spark.rpc.netty.Inbox.process(Inbox.scala:100)
+	at org.apache.spark.rpc.netty.MessageLoop.org$apache$spark$rpc$netty$MessageLoop$$receiveLoop(MessageLoop.scala:75)
+	at org.apache.spark.rpc.netty.MessageLoop$$anon$1.run(MessageLoop.scala:41)
+	... 3 more
+26/11/24 21:15:40 INFO Executor: Told to re-register on heartbeat
+26/11/24 21:15:40 INFO BlockManager: BlockManager null re-registering with master
+26/11/24 21:15:40 INFO BlockManagerMaster: Registering BlockManager null
+26/11/24 21:15:40 ERROR Inbox: Ignoring error
+java.lang.NullPointerException: Cannot invoke "org.apache.spark.storage.BlockManagerId.executorId()" because "idWithoutTopologyInfo" is null
+	at org.apache.spark.storage.BlockManagerMasterEndpoint.org$apache$spark$storage$BlockManagerMasterEndpoint$$register(BlockManagerMasterEndpoint.scala:677)
+	at org.apache.spark.storage.BlockManagerMasterEndpoint$$anonfun$receiveAndReply$1.applyOrElse(BlockManagerMasterEndpoint.scala:133)
+	at org.apache.spark.rpc.netty.Inbox.$anonfun$process$1(Inbox.scala:103)
+	at org.apache.spark.rpc.netty.Inbox.safelyCall(Inbox.scala:213)
+	at org.apache.spark.rpc.netty.Inbox.process(Inbox.scala:100)
+	at org.apache.spark.rpc.netty.MessageLoop.org$apache$spark$rpc$netty$MessageLoop$$receiveLoop(MessageLoop.scala:75)
+	at org.apache.spark.rpc.netty.MessageLoop$$anon$1.run(MessageLoop.scala:41)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.base/java.lang.Thread.run(Unknown Source)
+26/11/24 21:15:40 WARN Executor: Issue communicating with driver in heartbeater
+org.apache.spark.SparkException: Exception thrown in awaitResult: 
+	at org.apache.spark.util.SparkThreadUtils$.awaitResult(SparkThreadUtils.scala:56)
+	at org.apache.spark.util.ThreadUtils$.awaitResult(ThreadUtils.scala:310)
+	at org.apache.spark.rpc.RpcTimeout.awaitResult(RpcTimeout.scala:75)
+	at org.apache.spark.rpc.RpcEndpointRef.askSync(RpcEndpointRef.scala:101)
+	at org.apache.spark.rpc.RpcEndpointRef.askSync(RpcEndpointRef.scala:85)
+	at org.apache.spark.storage.BlockManagerMaster.registerBlockManager(BlockManagerMaster.scala:80)
+	at org.apache.spark.storage.BlockManager.reregister(BlockManager.scala:642)
+	at org.apache.spark.executor.Executor.reportHeartBeat(Executor.scala:1240)
+	at org.apache.spark.executor.Executor.$anonfun$heartbeater$1(Executor.scala:296)
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.java:23)
+	at org.apache.spark.util.Utils$.logUncaughtExceptions(Utils.scala:1928)
+	at org.apache.spark.Heartbeater$$anon$1.run(Heartbeater.scala:46)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Unknown Source)
+	at java.base/java.util.concurrent.FutureTask.runAndReset(Unknown Source)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.base/java.lang.Thread.run(Unknown Source)
+Caused by: java.lang.NullPointerException: Cannot invoke "org.apache.spark.storage.BlockManagerId.executorId()" because "idWithoutTopologyInfo" is null
+	at org.apache.spark.storage.BlockManagerMasterEndpoint.org$apache$spark$storage$BlockManagerMasterEndpoint$$register(BlockManagerMasterEndpoint.scala:677)
+	at org.apache.spark.storage.BlockManagerMasterEndpoint$$anonfun$receiveAndReply$1.applyOrElse(BlockManagerMasterEndpoint.scala:133)
+	at org.apache.spark.rpc.netty.Inbox.$anonfun$process$1(Inbox.scala:103)
+	at org.apache.spark.rpc.netty.Inbox.safelyCall(Inbox.scala:213)
+	at org.apache.spark.rpc.netty.Inbox.process(Inbox.scala:100)
+	at org.apache.spark.rpc.netty.MessageLoop.org$apache$spark$rpc$netty$MessageLoop$$receiveLoop(MessageLoop.scala:75)
+	at org.apache.spark.rpc.netty.MessageLoop$$anon$1.run(MessageLoop.scala:41)
+	... 3 more
+26/11/24 21:15:50 INFO Executor: Told to re-register on heartbeat
+26/11/24 21:15:50 INFO BlockManager: BlockManager null re-registering with master
+26/11/24 21:15:50 INFO BlockManagerMaster: Registering BlockManager null
+26/11/24 21:15:50 ERROR Inbox: Ignoring error
+java.lang.NullPointerException: Cannot invoke "org.apache.spark.storage.BlockManagerId.executorId()" because "idWithoutTopologyInfo" is null
+	at org.apache.spark.storage.BlockManagerMasterEndpoint.org$apache$spark$storage$BlockManagerMasterEndpoint$$register(BlockManagerMasterEndpoint.scala:677)
+	at org.apache.spark.storage.BlockManagerMasterEndpoint$$anonfun$receiveAndReply$1.applyOrElse(BlockManagerMasterEndpoint.scala:133)
+	at org.apache.spark.rpc.netty.Inbox.$anonfun$process$1(Inbox.scala:103)
+	at org.apache.spark.rpc.netty.Inbox.safelyCall(Inbox.scala:213)
+	at org.apache.spark.rpc.netty.Inbox.process(Inbox.scala:100)
+	at org.apache.spark.rpc.netty.MessageLoop.org$apache$spark$rpc$netty$MessageLoop$$receiveLoop(MessageLoop.scala:75)
+	at org.apache.spark.rpc.netty.MessageLoop$$anon$1.run(MessageLoop.scala:41)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.base/java.lang.Thread.run(Unknown Source)
+26/11/24 21:15:50 WARN Executor: Issue communicating with driver in heartbeater
+org.apache.spark.SparkException: Exception thrown in awaitResult: 
+	at org.apache.spark.util.SparkThreadUtils$.awaitResult(SparkThreadUtils.scala:56)
+	at org.apache.spark.util.ThreadUtils$.awaitResult(ThreadUtils.scala:310)
+	at org.apache.spark.rpc.RpcTimeout.awaitResult(RpcTimeout.scala:75)
+	at org.apache.spark.rpc.RpcEndpointRef.askSync(RpcEndpointRef.scala:101)
+	at org.apache.spark.rpc.RpcEndpointRef.askSync(RpcEndpointRef.scala:85)
+	at org.apache.spark.storage.BlockManagerMaster.registerBlockManager(BlockManagerMaster.scala:80)
+	at org.apache.spark.storage.BlockManager.reregister(BlockManager.scala:642)
+	at org.apache.spark.executor.Executor.reportHeartBeat(Executor.scala:1240)
+	at org.apache.spark.executor.Executor.$anonfun$heartbeater$1(Executor.scala:296)
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.java:23)
+	at org.apache.spark.util.Utils$.logUncaughtExceptions(Utils.scala:1928)
+	at org.apache.spark.Heartbeater$$anon$1.run(Heartbeater.scala:46)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Unknown Source)
+	at java.base/java.util.concurrent.FutureTask.runAndReset(Unknown Source)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.base/java.lang.Thread.run(Unknown Source)
+Caused by: java.lang.NullPointerException: Cannot invoke "org.apache.spark.storage.BlockManagerId.executorId()" because "idWithoutTopologyInfo" is null
+	at org.apache.spark.storage.BlockManagerMasterEndpoint.org$apache$spark$storage$BlockManagerMasterEndpoint$$register(BlockManagerMasterEndpoint.scala:677)
+	at org.apache.spark.storage.BlockManagerMasterEndpoint$$anonfun$receiveAndReply$1.applyOrElse(BlockManagerMasterEndpoint.scala:133)
+	at org.apache.spark.rpc.netty.Inbox.$anonfun$process$1(Inbox.scala:103)
+	at org.apache.spark.rpc.netty.Inbox.safelyCall(Inbox.scala:213)
+	at org.apache.spark.rpc.netty.Inbox.process(Inbox.scala:100)
+	at org.apache.spark.rpc.netty.MessageLoop.org$apache$spark$rpc$netty$MessageLoop$$receiveLoop(MessageLoop.scala:75)
+	at org.apache.spark.rpc.netty.MessageLoop$$anon$1.run(MessageLoop.scala:41)
+	... 3 more
+26/11/24 21:15:53 INFO Utils: /tmp/spark-502318f1-5af5-4fa1-b822-c26087834ed0/userFiles-98dbceb7-dad1-4f32-a8ce-1e1709598e6f/fetchFileTemp5994704990309608513.tmp has been previously copied to /tmp/spark-502318f1-5af5-4fa1-b822-c26087834ed0/userFiles-98dbceb7-dad1-4f32-a8ce-1e1709598e6f/com.amazonaws_aws-java-sdk-bundle-1.12.262.jar
+26/11/24 21:15:53 INFO Executor: Adding file:/tmp/spark-502318f1-5af5-4fa1-b822-c26087834ed0/userFiles-98dbceb7-dad1-4f32-a8ce-1e1709598e6f/com.amazonaws_aws-java-sdk-bundle-1.12.262.jar to class loader default
+26/11/24 21:15:53 INFO Executor: Fetching spark://d20150e810fa:33377/jars/graphframes_graphframes-0.8.3-spark3.5-s_2.12.jar with timestamp 1795554861703
+26/11/24 21:15:53 INFO Utils: Fetching spark://d20150e810fa:33377/jars/graphframes_graphframes-0.8.3-spark3.5-s_2.12.jar to /tmp/spark-502318f1-5af5-4fa1-b822-c26087834ed0/userFiles-98dbceb7-dad1-4f32-a8ce-1e1709598e6f/fetchFileTemp7555895014095128426.tmp
+26/11/24 21:15:53 INFO Utils: /tmp/spark-502318f1-5af5-4fa1-b822-c26087834ed0/userFiles-98dbceb7-dad1-4f32-a8ce-1e1709598e6f/fetchFileTemp7555895014095128426.tmp has been previously copied to /tmp/spark-502318f1-5af5-4fa1-b822-c26087834ed0/userFiles-98dbceb7-dad1-4f32-a8ce-1e1709598e6f/graphframes_graphframes-0.8.3-spark3.5-s_2.12.jar
+26/11/24 21:15:53 INFO Executor: Adding file:/tmp/spark-502318f1-5af5-4fa1-b822-c26087834ed0/userFiles-98dbceb7-dad1-4f32-a8ce-1e1709598e6f/graphframes_graphframes-0.8.3-spark3.5-s_2.12.jar to class loader default
+26/11/24 21:15:53 INFO Executor: Fetching spark://d20150e810fa:33377/jars/org.apache.hadoop_hadoop-aws-3.3.4.jar with timestamp 1795554861703
+26/11/24 21:15:53 INFO Utils: Fetching spark://d20150e810fa:33377/jars/org.apache.hadoop_hadoop-aws-3.3.4.jar to /tmp/spark-502318f1-5af5-4fa1-b822-c26087834ed0/userFiles-98dbceb7-dad1-4f32-a8ce-1e1709598e6f/fetchFileTemp16057322117818888396.tmp
+26/11/24 21:15:53 INFO Utils: /tmp/spark-502318f1-5af5-4fa1-b822-c26087834ed0/userFiles-98dbceb7-dad1-4f32-a8ce-1e1709598e6f/fetchFileTemp16057322117818888396.tmp has been previously copied to /tmp/spark-502318f1-5af5-4fa1-b822-c26087834ed0/userFiles-98dbceb7-dad1-4f32-a8ce-1e1709598e6f/org.apache.hadoop_hadoop-aws-3.3.4.jar
+26/11/24 21:15:53 INFO Executor: Adding file:/tmp/spark-502318f1-5af5-4fa1-b822-c26087834ed0/userFiles-98dbceb7-dad1-4f32-a8ce-1e1709598e6f/org.apache.hadoop_hadoop-aws-3.3.4.jar to class loader default
+26/11/24 21:15:53 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 45405.
+26/11/24 21:15:53 INFO NettyBlockTransferService: Server created on d20150e810fa:45405
+26/11/24 21:15:53 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/11/24 21:15:53 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, d20150e810fa, 45405, None)
+26/11/24 21:15:53 INFO BlockManagerMasterEndpoint: Registering block manager d20150e810fa:45405 with 127.2 MiB RAM, BlockManagerId(driver, d20150e810fa, 45405, None)
+26/11/24 21:15:53 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, d20150e810fa, 45405, None)
+26/11/24 21:15:53 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, d20150e810fa, 45405, None)
+26/11/24 21:16:12 WARN MetricsConfig: Cannot locate configuration: tried hadoop-metrics2-s3a-file-system.properties,hadoop-metrics2.properties
+sommets=400 arêtes=22656 (orphelines exclues=161, boucles=2076)
+=== allers-retours (a->b->a) : 15588 paires, top 10 par trajets a->b ===
++---------+---------+--------+--------+
+|station_a|station_b|trips_ab|trips_ba|
++---------+---------+--------+--------+
+|S-MAR-002|S-MAR-004|631     |4       |
+|S-MAR-004|S-MAR-005|546     |5       |
+|S-MAR-005|S-MAR-002|374     |4       |
+|S-TNG-059|S-TNG-038|48      |32      |
+|S-TNG-045|S-TNG-038|46      |36      |
+|S-TNG-059|S-TNG-030|43      |27      |
+|S-TNG-049|S-TNG-038|40      |32      |
+|S-TNG-059|S-TNG-045|37      |32      |
+|S-TNG-038|S-TNG-045|36      |46      |
+|S-RAB-042|S-RAB-001|35      |25      |
++---------+---------+--------+--------+
+only showing top 10 rows
+
+=== boucles de 3 stations (a<b) : 449773 ===
++------------------------------------------------------------------+------------------------------------------------------------------+------------------------------------------------------------------+
+|a                                                                 |b                                                                 |c                                                                 |
++------------------------------------------------------------------+------------------------------------------------------------------+------------------------------------------------------------------+
+|{S-CAS-024, Casablanca, centre_affaires, 25, 33.590758, -7.631439}|{S-CAS-077, Casablanca, centre_affaires, 24, 33.591518, -7.612428}|{S-CAS-065, Casablanca, centre_affaires, 27, 33.534635, -7.652199}|
+|{S-CAS-024, Casablanca, centre_affaires, 25, 33.590758, -7.631439}|{S-CAS-077, Casablanca, centre_affaires, 24, 33.591518, -7.612428}|{S-CAS-058, Casablanca, residentiel, 14, 33.600476, -7.638068}    |
+|{S-CAS-024, Casablanca, centre_affaires, 25, 33.590758, -7.631439}|{S-CAS-077, Casablanca, centre_affaires, 24, 33.591518, -7.612428}|{S-CAS-107, Casablanca, residentiel, 12, 33.546, -7.598803}       |
+|{S-CAS-024, Casablanca, centre_affaires, 25, 33.590758, -7.631439}|{S-CAS-077, Casablanca, centre_affaires, 24, 33.591518, -7.612428}|{S-CAS-073, Casablanca, centre_affaires, 24, 33.534094, -7.646512}|
+|{S-CAS-024, Casablanca, centre_affaires, 25, 33.590758, -7.631439}|{S-CAS-077, Casablanca, centre_affaires, 24, 33.591518, -7.612428}|{S-CAS-051, Casablanca, residentiel, 11, 33.561096, -7.682937}    |
++------------------------------------------------------------------+------------------------------------------------------------------+------------------------------------------------------------------+
+only showing top 5 rows
+
+=== corridors très fréquentés (top 10) ===
++---------+---------+-----+
+|src      |dst      |trips|
++---------+---------+-----+
+|S-MAR-002|S-MAR-004|631  |
+|S-MAR-004|S-MAR-005|546  |
+|S-MAR-005|S-MAR-002|374  |
+|S-TNG-059|S-TNG-038|48   |
+|S-TNG-045|S-TNG-038|46   |
+|S-TNG-059|S-TNG-030|43   |
+|S-TNG-049|S-TNG-038|40   |
+|S-TNG-059|S-TNG-045|37   |
+|S-TNG-038|S-TNG-045|36   |
+|S-RAB-085|S-RAB-001|35   |
++---------+---------+-----+
+only showing top 10 rows
+
+=== soldes nets (stations qui se vident : solde négatif) ===
++---------+-----------+
+|id       |solde_total|
++---------+-----------+
+|S-CAS-074|-632       |
+|S-MAR-002|-246       |
+|S-RAB-016|-219       |
+|S-CAS-050|-199       |
+|S-RAB-090|-198       |
+|S-CAS-134|-192       |
+|S-RAB-056|-192       |
+|S-TNG-045|-192       |
+|S-TNG-059|-184       |
+|S-CAS-009|-180       |
++---------+-----------+
+only showing top 10 rows
+
+=== ASSERT OK : S-CAS-074 rang 1 des stations qui se vident ===
+=== ASSERT OK : boucle touristique Marrakech A->B->C->A retrouvée ===
++---------+---------+-----+
+|src      |dst      |trips|
++---------+---------+-----+
+|S-MAR-002|S-MAR-004|631  |
+|S-MAR-004|S-MAR-005|546  |
+|S-MAR-005|S-MAR-002|374  |
++---------+---------+-----+
+
+=== top 10 PageRank (GraphFrames) ===
++---------+----------+---------------+--------+---------+---------+------------------+----------+
+|id       |city      |zone_type      |capacity|latitude |longitude|pagerank          |city      |
++---------+----------+---------------+--------+---------+---------+------------------+----------+
+|S-CAS-002|Casablanca|gare           |36      |33.5997  |-7.6134  |1.7051504393642143|Casablanca|
+|S-CAS-001|Casablanca|gare           |40      |33.5893  |-7.5906  |1.6581262668527992|Casablanca|
+|S-CAS-005|Casablanca|centre_affaires|32      |33.5862  |-7.6327  |1.570195379431977 |Casablanca|
+|S-CAS-128|Casablanca|commercial     |23      |33.588089|-7.630351|1.5614580720861675|Casablanca|
+|S-MAR-001|Marrakech |gare           |36      |31.6305  |-8.0165  |1.5607503836443122|Marrakech |
+|S-CAS-003|Casablanca|gare           |28      |33.556   |-7.628   |1.5549957910435075|Casablanca|
+|S-CAS-070|Casablanca|commercial     |24      |33.588534|-7.635042|1.539830469318807 |Casablanca|
+|S-RAB-001|Rabat     |gare           |36      |34.0158  |-6.835   |1.538958397388496 |Rabat     |
+|S-RAB-002|Rabat     |gare           |30      |34.0005  |-6.8545  |1.5325852652441752|Rabat     |
+|S-TNG-001|Tanger    |gare           |34      |35.7695  |-5.7895  |1.5180763182613697|Tanger    |
++---------+----------+---------------+--------+---------+---------+------------------+----------+
+only showing top 10 rows
+
+exports écrits : s3a://lake/gold/graph_analysis/metrics et s3a://lake/gold/graph_analysis/corridors
+visualisation : /opt/pedali/docs/captures/graph_casablanca.png

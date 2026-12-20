@@ -1,0 +1,16 @@
+=== kafka-consumer-groups.sh (Partie 5) ===
+Execution dans le conteneur pedali-kafka, 2026-12-20.
+
+$ kafka-consumer-groups.sh --bootstrap-server localhost:9092 --list
+(aucune sortie - aucun consumer group enregistre)
+
+$ kafka-consumer-groups.sh --bootstrap-server localhost:9092 --describe --group p5-silver
+Group 'p5-silver' inexistant : aucun groupe n'est jamais cree.
+
+Interpretation :
+Spark lit Kafka en acces direct (assign, maxOffsetsPerTrigger=20000) et gere
+lui-meme la position de lecture dans son checkpoint S3
+(checkpoints/<requete>/offsets/). Aucun consumer group cote broker, donc
+aucun offset a conserver cote Kafka : la reprise apres arret vient
+exclusivement du checkpoint (preuve : reprise_demo_RESUME.txt,
+reprise_offsets_AVANT/APRES_*.txt, offsets 86844 -> 93524 sans perte).

@@ -1,0 +1,49 @@
+=== STATIONS A REEQUILIBRER (Partie 6 - analyse du graphe Silver) ===
+Source : logs part6_graphframes_console.log (soldes nets) + reconstruction
+Silver (analyse_silver.py, etat du run GraphFrames - 427 fichiers).
+Seuils : deficit critique solde <= -150 OU solde/capacite <= -8 ;
+         surstock solde >= +100 OU solde/capacite >= +7.
+
+--- DRAINS (sources a reapprovisionner, solde net) ---
+S-CAS-074  -632  (ratio -31.6 / cap 20)  <- rang 1 ASSERT OK
+S-MAR-002  -246
+S-RAB-016  -219
+S-CAS-050  -199
+S-RAB-090  -198
+S-CAS-134  -192
+S-RAB-056  -192
+S-TNG-045  -192
+S-TNG-059  -184
+S-CAS-009  -180
+Total stations deficit critique (solde <= -150) : 26
+  (Casablanca 10, Rabat 7, Tanger 5, Marrakech 4)
+
+--- PUITS (a delester, solde net) ---
+S-CAS-002  +224
+S-CAS-135  +165
+S-CAS-128  +160
+S-MAR-004  +147
+S-MAR-005  +145
+S-MAR-001  +137
+S-CAS-104  +136
+S-RAB-001  +125
+S-CAS-070  +122
+S-CAS-127  +117
+Total stations surstock (solde >= +100) : 19
+  (Casablanca 10, Marrakech 4, Rabat 3, Tanger 2)
+
+--- COUPLES SOURCE -> CIBLE (meme ville, rapport section 6.4) ---
+S-CAS-074 <- S-CAS-002 (+224), S-CAS-135 (+165)
+S-CAS-050 <- S-CAS-128 (+160)
+S-CAS-134 <- S-CAS-104 (+136)
+S-CAS-009 <- S-CAS-070 (+122)
+S-MAR-002 <- S-MAR-004 (+147), S-MAR-005 (+145)
+S-RAB-016 <- S-RAB-001 (+125)
+S-RAB-090 <- S-RAB-001 (+125)
+S-RAB-056 <- S-RAB-001 (+125)
+S-TNG-045 <- S-TNG-020 (+110)
+S-TNG-059 <- S-TNG-020 (+110)
+
+--- AXES DE CAMION (corridors >= 40 trajets) ---
+Marrakech : 631 / 546 / 374 (boucle touristique, ASSERT OK)
+Tanger     : 48 / 46 / 43

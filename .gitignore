@@ -9,9 +9,9 @@ docs/.trash/
 docs/rapport/_p*.png
 *.aux
 *.log
+!docs/captures/*.log
 *.out
 *.toc
 docs/rapport/pass*.log
-docs/rapport/explain_extrait.txt
 
 ~$*

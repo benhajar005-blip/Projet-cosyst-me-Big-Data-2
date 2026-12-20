@@ -1,0 +1,15 @@
+== Optimized Logical Plan ==
+Join Inner, (start_station#4 = station_id#26)
+:- Filter isnotnull(start_station#4)
+:  +- InMemoryRelation [trip_id#0, ..., event_time#12]
++- Filter isnotnull(station_id#26)
+   +- Relation [station_id#26, ..., longitude#33] json
+
+== Physical Plan ==
+AdaptiveSparkPlan isFinalPlan=false
++- BroadcastHashJoin [start_station#4], [station_id#26], Inner, BuildRight, false
+   :- Filter isnotnull(start_station#4)
+   :  +- InMemoryTableScan [trip_id#0, ..., event_time#12]
+   +- BroadcastExchange HashedRelationBroadcastMode(...), [plan_id=1012]
+      +- Filter isnotnull(station_id#26)
+         +- FileScan json [station_id#26, ..., longitude#33]

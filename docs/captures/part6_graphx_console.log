@@ -1,0 +1,169 @@
+:: loading settings :: url = jar:file:/opt/bitnami/spark/jars/ivy-2.5.1.jar!/org/apache/ivy/core/settings/ivysettings.xml
+Ivy Default Cache set to: /root/.ivy2/cache
+The jars for the packages stored in: /root/.ivy2/jars
+org.apache.hadoop#hadoop-aws added as a dependency
+com.amazonaws#aws-java-sdk-bundle added as a dependency
+:: resolving dependencies :: org.apache.spark#spark-submit-parent-47be68f7-c83e-417d-a0fe-a314a8847b2d;1.0
+	confs: [default]
+	found org.apache.hadoop#hadoop-aws;3.3.4 in central
+	found com.amazonaws#aws-java-sdk-bundle;1.12.262 in central
+	found org.wildfly.openssl#wildfly-openssl;1.0.7.Final in central
+:: resolution report :: resolve 1233ms :: artifacts dl 38ms
+	:: modules in use:
+	com.amazonaws#aws-java-sdk-bundle;1.12.262 from central in [default]
+	org.apache.hadoop#hadoop-aws;3.3.4 from central in [default]
+	org.wildfly.openssl#wildfly-openssl;1.0.7.Final from central in [default]
+	---------------------------------------------------------------------
+	|                  |            modules            ||   artifacts   |
+	|       conf       | number| search|dwnlded|evicted|| number|dwnlded|
+	---------------------------------------------------------------------
+	|      default     |   3   |   0   |   0   |   0   ||   3   |   0   |
+	---------------------------------------------------------------------
+:: retrieving :: org.apache.spark#spark-submit-parent-47be68f7-c83e-417d-a0fe-a314a8847b2d
+	confs: [default]
+	0 artifacts copied, 3 already retrieved (0kB/15ms)
+26/11/24 22:06:41 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/11/24 22:07:38 WARN Executor: Issue communicating with driver in heartbeater
+org.apache.spark.SparkException: Exception thrown in awaitResult: 
+	at org.apache.spark.util.SparkThreadUtils$.awaitResult(SparkThreadUtils.scala:56)
+	at org.apache.spark.util.ThreadUtils$.awaitResult(ThreadUtils.scala:310)
+	at org.apache.spark.rpc.RpcTimeout.awaitResult(RpcTimeout.scala:75)
+	at org.apache.spark.rpc.RpcEndpointRef.askSync(RpcEndpointRef.scala:101)
+	at org.apache.spark.rpc.RpcEndpointRef.askSync(RpcEndpointRef.scala:85)
+	at org.apache.spark.storage.BlockManagerMaster.registerBlockManager(BlockManagerMaster.scala:80)
+	at org.apache.spark.storage.BlockManager.reregister(BlockManager.scala:642)
+	at org.apache.spark.executor.Executor.reportHeartBeat(Executor.scala:1240)
+	at org.apache.spark.executor.Executor.$anonfun$heartbeater$1(Executor.scala:296)
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.java:23)
+	at org.apache.spark.util.Utils$.logUncaughtExceptions(Utils.scala:1928)
+	at org.apache.spark.Heartbeater$$anon$1.run(Heartbeater.scala:46)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Unknown Source)
+	at java.base/java.util.concurrent.FutureTask.runAndReset(Unknown Source)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.base/java.lang.Thread.run(Unknown Source)
+Caused by: java.lang.NullPointerException: Cannot invoke "org.apache.spark.storage.BlockManagerId.executorId()" because "idWithoutTopologyInfo" is null
+	at org.apache.spark.storage.BlockManagerMasterEndpoint.org$apache$spark$storage$BlockManagerMasterEndpoint$$register(BlockManagerMasterEndpoint.scala:677)
+	at org.apache.spark.storage.BlockManagerMasterEndpoint$$anonfun$receiveAndReply$1.applyOrElse(BlockManagerMasterEndpoint.scala:133)
+	at org.apache.spark.rpc.netty.Inbox.$anonfun$process$1(Inbox.scala:103)
+	at org.apache.spark.rpc.netty.Inbox.safelyCall(Inbox.scala:213)
+	at org.apache.spark.rpc.netty.Inbox.process(Inbox.scala:100)
+	at org.apache.spark.rpc.netty.MessageLoop.org$apache$spark$rpc$netty$MessageLoop$$receiveLoop(MessageLoop.scala:75)
+	at org.apache.spark.rpc.netty.MessageLoop$$anon$1.run(MessageLoop.scala:41)
+	... 3 more
+26/11/24 22:07:38 ERROR Inbox: Ignoring error
+java.lang.NullPointerException: Cannot invoke "org.apache.spark.storage.BlockManagerId.executorId()" because "idWithoutTopologyInfo" is null
+	at org.apache.spark.storage.BlockManagerMasterEndpoint.org$apache$spark$storage$BlockManagerMasterEndpoint$$register(BlockManagerMasterEndpoint.scala:677)
+	at org.apache.spark.storage.BlockManagerMasterEndpoint$$anonfun$receiveAndReply$1.applyOrElse(BlockManagerMasterEndpoint.scala:133)
+	at org.apache.spark.rpc.netty.Inbox.$anonfun$process$1(Inbox.scala:103)
+	at org.apache.spark.rpc.netty.Inbox.safelyCall(Inbox.scala:213)
+	at org.apache.spark.rpc.netty.Inbox.process(Inbox.scala:100)
+	at org.apache.spark.rpc.netty.MessageLoop.org$apache$spark$rpc$netty$MessageLoop$$receiveLoop(MessageLoop.scala:75)
+	at org.apache.spark.rpc.netty.MessageLoop$$anon$1.run(MessageLoop.scala:41)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.base/java.lang.Thread.run(Unknown Source)
+26/11/24 22:07:48 ERROR Inbox: Ignoring error
+java.lang.NullPointerException: Cannot invoke "org.apache.spark.storage.BlockManagerId.executorId()" because "idWithoutTopologyInfo" is null
+	at org.apache.spark.storage.BlockManagerMasterEndpoint.org$apache$spark$storage$BlockManagerMasterEndpoint$$register(BlockManagerMasterEndpoint.scala:677)
+	at org.apache.spark.storage.BlockManagerMasterEndpoint$$anonfun$receiveAndReply$1.applyOrElse(BlockManagerMasterEndpoint.scala:133)
+	at org.apache.spark.rpc.netty.Inbox.$anonfun$process$1(Inbox.scala:103)
+	at org.apache.spark.rpc.netty.Inbox.safelyCall(Inbox.scala:213)
+	at org.apache.spark.rpc.netty.Inbox.process(Inbox.scala:100)
+	at org.apache.spark.rpc.netty.MessageLoop.org$apache$spark$rpc$netty$MessageLoop$$receiveLoop(MessageLoop.scala:75)
+	at org.apache.spark.rpc.netty.MessageLoop$$anon$1.run(MessageLoop.scala:41)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.base/java.lang.Thread.run(Unknown Source)
+26/11/24 22:07:48 WARN Executor: Issue communicating with driver in heartbeater
+org.apache.spark.SparkException: Exception thrown in awaitResult: 
+	at org.apache.spark.util.SparkThreadUtils$.awaitResult(SparkThreadUtils.scala:56)
+	at org.apache.spark.util.ThreadUtils$.awaitResult(ThreadUtils.scala:310)
+	at org.apache.spark.rpc.RpcTimeout.awaitResult(RpcTimeout.scala:75)
+	at org.apache.spark.rpc.RpcEndpointRef.askSync(RpcEndpointRef.scala:101)
+	at org.apache.spark.rpc.RpcEndpointRef.askSync(RpcEndpointRef.scala:85)
+	at org.apache.spark.storage.BlockManagerMaster.registerBlockManager(BlockManagerMaster.scala:80)
+	at org.apache.spark.storage.BlockManager.reregister(BlockManager.scala:642)
+	at org.apache.spark.executor.Executor.reportHeartBeat(Executor.scala:1240)
+	at org.apache.spark.executor.Executor.$anonfun$heartbeater$1(Executor.scala:296)
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.java:23)
+	at org.apache.spark.util.Utils$.logUncaughtExceptions(Utils.scala:1928)
+	at org.apache.spark.Heartbeater$$anon$1.run(Heartbeater.scala:46)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Unknown Source)
+	at java.base/java.util.concurrent.FutureTask.runAndReset(Unknown Source)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.base/java.lang.Thread.run(Unknown Source)
+Caused by: java.lang.NullPointerException: Cannot invoke "org.apache.spark.storage.BlockManagerId.executorId()" because "idWithoutTopologyInfo" is null
+	at org.apache.spark.storage.BlockManagerMasterEndpoint.org$apache$spark$storage$BlockManagerMasterEndpoint$$register(BlockManagerMasterEndpoint.scala:677)
+	at org.apache.spark.storage.BlockManagerMasterEndpoint$$anonfun$receiveAndReply$1.applyOrElse(BlockManagerMasterEndpoint.scala:133)
+	at org.apache.spark.rpc.netty.Inbox.$anonfun$process$1(Inbox.scala:103)
+	at org.apache.spark.rpc.netty.Inbox.safelyCall(Inbox.scala:213)
+	at org.apache.spark.rpc.netty.Inbox.process(Inbox.scala:100)
+	at org.apache.spark.rpc.netty.MessageLoop.org$apache$spark$rpc$netty$MessageLoop$$receiveLoop(MessageLoop.scala:75)
+	at org.apache.spark.rpc.netty.MessageLoop$$anon$1.run(MessageLoop.scala:41)
+	... 3 more
+26/11/24 22:07:58 ERROR Inbox: Ignoring error
+java.lang.NullPointerException: Cannot invoke "org.apache.spark.storage.BlockManagerId.executorId()" because "idWithoutTopologyInfo" is null
+	at org.apache.spark.storage.BlockManagerMasterEndpoint.org$apache$spark$storage$BlockManagerMasterEndpoint$$register(BlockManagerMasterEndpoint.scala:677)
+	at org.apache.spark.storage.BlockManagerMasterEndpoint$$anonfun$receiveAndReply$1.applyOrElse(BlockManagerMasterEndpoint.scala:133)
+	at org.apache.spark.rpc.netty.Inbox.$anonfun$process$1(Inbox.scala:103)
+	at org.apache.spark.rpc.netty.Inbox.safelyCall(Inbox.scala:213)
+	at org.apache.spark.rpc.netty.Inbox.process(Inbox.scala:100)
+	at org.apache.spark.rpc.netty.MessageLoop.org$apache$spark$rpc$netty$MessageLoop$$receiveLoop(MessageLoop.scala:75)
+	at org.apache.spark.rpc.netty.MessageLoop$$anon$1.run(MessageLoop.scala:41)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.base/java.lang.Thread.run(Unknown Source)
+26/11/24 22:07:58 WARN Executor: Issue communicating with driver in heartbeater
+org.apache.spark.SparkException: Exception thrown in awaitResult: 
+	at org.apache.spark.util.SparkThreadUtils$.awaitResult(SparkThreadUtils.scala:56)
+	at org.apache.spark.util.ThreadUtils$.awaitResult(ThreadUtils.scala:310)
+	at org.apache.spark.rpc.RpcTimeout.awaitResult(RpcTimeout.scala:75)
+	at org.apache.spark.rpc.RpcEndpointRef.askSync(RpcEndpointRef.scala:101)
+	at org.apache.spark.rpc.RpcEndpointRef.askSync(RpcEndpointRef.scala:85)
+	at org.apache.spark.storage.BlockManagerMaster.registerBlockManager(BlockManagerMaster.scala:80)
+	at org.apache.spark.storage.BlockManager.reregister(BlockManager.scala:642)
+	at org.apache.spark.executor.Executor.reportHeartBeat(Executor.scala:1240)
+	at org.apache.spark.executor.Executor.$anonfun$heartbeater$1(Executor.scala:296)
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.java:23)
+	at org.apache.spark.util.Utils$.logUncaughtExceptions(Utils.scala:1928)
+	at org.apache.spark.Heartbeater$$anon$1.run(Heartbeater.scala:46)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Unknown Source)
+	at java.base/java.util.concurrent.FutureTask.runAndReset(Unknown Source)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.base/java.lang.Thread.run(Unknown Source)
+Caused by: java.lang.NullPointerException: Cannot invoke "org.apache.spark.storage.BlockManagerId.executorId()" because "idWithoutTopologyInfo" is null
+	at org.apache.spark.storage.BlockManagerMasterEndpoint.org$apache$spark$storage$BlockManagerMasterEndpoint$$register(BlockManagerMasterEndpoint.scala:677)
+	at org.apache.spark.storage.BlockManagerMasterEndpoint$$anonfun$receiveAndReply$1.applyOrElse(BlockManagerMasterEndpoint.scala:133)
+	at org.apache.spark.rpc.netty.Inbox.$anonfun$process$1(Inbox.scala:103)
+	at org.apache.spark.rpc.netty.Inbox.safelyCall(Inbox.scala:213)
+	at org.apache.spark.rpc.netty.Inbox.process(Inbox.scala:100)
+	at org.apache.spark.rpc.netty.MessageLoop.org$apache$spark$rpc$netty$MessageLoop$$receiveLoop(MessageLoop.scala:75)
+	at org.apache.spark.rpc.netty.MessageLoop$$anon$1.run(MessageLoop.scala:41)
+	... 3 more
+Spark context Web UI available at http://d20150e810fa:4040
+Spark context available as 'sc' (master = local[2], app id = local-1795558039961).
+Spark session available as 'spark'.
+26/11/24 22:08:42 WARN MetricsConfig: Cannot locate configuration: tried hadoop-metrics2-s3a-file-system.properties,hadoop-metrics2.properties
+[Stage 0:>                                                          (0 + 0) / 1][Stage 0:>                                                          (0 + 1) / 1]                                                                                [Stage 1:>                                                          (0 + 1) / 1]                                                                                [Stage 2:>                                                         (0 + 2) / 13][Stage 2:========>                                                 (2 + 2) / 13][Stage 2:=============>                                            (3 + 2) / 13][Stage 2:=================>                                        (4 + 2) / 13][Stage 2:======================>                                   (5 + 2) / 13][Stage 2:==========================>                               (6 + 2) / 13][Stage 2:===================================>                      (8 + 2) / 13][Stage 2:===========================================>             (10 + 2) / 13][Stage 2:====================================================>    (12 + 1) / 13]                                                                                [Stage 5:>                                                          (0 + 1) / 1]                                                                                [Stage 6:>                                                         (0 + 2) / 26][Stage 6:====>                                                     (2 + 2) / 26][Stage 6:========>                                                 (4 + 2) / 26][Stage 6:===========>                                              (5 + 2) / 26][Stage 6:=============>                                            (6 + 2) / 26][Stage 6:=================>                                        (8 + 2) / 26][Stage 6:=====================>                                   (10 + 2) / 26][Stage 6:==========================>                              (12 + 2) / 26][Stage 6:============================>                            (13 + 2) / 26][Stage 6:==============================>                          (14 + 2) / 26][Stage 6:================================>                        (15 + 2) / 26][Stage 6:===================================>                     (16 + 2) / 26][Stage 6:=====================================>                   (17 + 2) / 26][Stage 6:=======================================>                 (18 + 2) / 26][Stage 6:=========================================>               (19 + 2) / 26][Stage 6:===========================================>             (20 + 2) / 26][Stage 6:==============================================>          (21 + 2) / 26][Stage 6:================================================>        (22 + 2) / 26][Stage 6:==================================================>      (23 + 2) / 26][Stage 6:====================================================>    (24 + 2) / 26][Stage 6:======================================================>  (25 + 1) / 26]                                                                                [Stage 13:>                                                        (0 + 2) / 26][Stage 13:====>                                                    (2 + 2) / 26][Stage 13:======>                                                  (3 + 2) / 26][Stage 13:========>                                                (4 + 2) / 26][Stage 13:=============>                                           (6 + 2) / 26][Stage 13:=================>                                       (8 + 2) / 26][Stage 13:=====================>                                  (10 + 2) / 26][Stage 13:=========================>                              (12 + 2) / 26][Stage 13:============================>                           (13 + 2) / 26][Stage 13:==============================>                         (14 + 2) / 26][Stage 13:================================>                       (15 + 2) / 26][Stage 13:==================================>                     (16 + 2) / 26][Stage 13:====================================>                   (17 + 2) / 26][Stage 13:======================================>                 (18 + 2) / 26][Stage 13:========================================>               (19 + 2) / 26][Stage 13:===========================================>            (20 + 2) / 26][Stage 13:=============================================>          (21 + 2) / 26][Stage 13:===============================================>        (22 + 2) / 26][Stage 13:=================================================>      (23 + 2) / 26][Stage 13:===================================================>    (24 + 2) / 26][Stage 13:=====================================================>  (25 + 1) / 26]                                                                                [Stage 17:>                                                        (0 + 2) / 26][Stage 17:====>                                                    (2 + 2) / 26][Stage 17:======>                                                  (3 + 2) / 26][Stage 17:========>                                                (4 + 2) / 26][Stage 17:==========>                                              (5 + 2) / 26][Stage 17:=============>                                           (6 + 2) / 26][Stage 17:===============>                                         (7 + 2) / 26][Stage 17:=================>                                       (8 + 2) / 26][Stage 17:===================>                                     (9 + 2) / 26][Stage 17:=====================>                                  (10 + 2) / 26][Stage 17:=======================>                                (11 + 2) / 26][Stage 17:=========================>                              (12 + 2) / 26][Stage 17:============================>                           (13 + 2) / 26][Stage 17:==============================>                         (14 + 2) / 26][Stage 17:================================>                       (15 + 2) / 26][Stage 17:==================================>                     (16 + 2) / 26][Stage 17:====================================>                   (17 + 2) / 26][Stage 17:======================================>                 (18 + 2) / 26][Stage 17:========================================>               (19 + 2) / 26][Stage 17:===========================================>            (20 + 2) / 26][Stage 17:=============================================>          (21 + 2) / 26][Stage 17:===============================================>        (22 + 2) / 26][Stage 17:=================================================>      (23 + 2) / 26][Stage 17:===================================================>    (24 + 2) / 26][Stage 17:=====================================================>  (25 + 1) / 26]                                                                                [Stage 21:>                                                        (0 + 2) / 26][Stage 21:>                (0 + 2) / 26][Stage 22:>                (0 + 0) / 13][Stage 21:=>               (2 + 2) / 26][Stage 22:>                (0 + 0) / 13][Stage 21:=>               (3 + 2) / 26][Stage 22:>                (0 + 0) / 13][Stage 21:==>              (4 + 2) / 26][Stage 22:>                (0 + 0) / 13][Stage 21:===>             (5 + 2) / 26][Stage 22:>                (0 + 0) / 13][Stage 21:===>             (6 + 2) / 26][Stage 22:>                (0 + 0) / 13][Stage 21:====>            (7 + 2) / 26][Stage 22:>                (0 + 0) / 13][Stage 21:=====>           (8 + 2) / 26][Stage 22:>                (0 + 0) / 13][Stage 21:=====>           (9 + 2) / 26][Stage 22:>                (0 + 0) / 13][Stage 21:======>         (10 + 2) / 26][Stage 22:>                (0 + 0) / 13][Stage 21:======>         (11 + 2) / 26][Stage 22:>                (0 + 0) / 13][Stage 21:=======>        (12 + 2) / 26][Stage 22:>                (0 + 0) / 13][Stage 21:========>       (13 + 2) / 26][Stage 22:>                (0 + 0) / 13][Stage 21:========>       (14 + 2) / 26][Stage 22:>                (0 + 0) / 13][Stage 21:=========>      (15 + 2) / 26][Stage 22:>                (0 + 0) / 13][Stage 21:=========>      (16 + 2) / 26][Stage 22:>                (0 + 0) / 13][Stage 21:==========>     (17 + 2) / 26][Stage 22:>                (0 + 0) / 13][Stage 21:===========>    (18 + 2) / 26][Stage 22:>                (0 + 0) / 13][Stage 21:===========>    (19 + 2) / 26][Stage 22:>                (0 + 0) / 13][Stage 21:============>   (20 + 2) / 26][Stage 22:>                (0 + 0) / 13][Stage 21:============>   (21 + 2) / 26][Stage 22:>                (0 + 0) / 13][Stage 21:=============>  (22 + 2) / 26][Stage 22:>                (0 + 0) / 13][Stage 21:==============> (23 + 2) / 26][Stage 22:>                (0 + 0) / 13][Stage 21:==============> (24 + 2) / 26][Stage 22:>                (0 + 0) / 13][Stage 21:===============>(25 + 1) / 26][Stage 22:>                (0 + 1) / 13][Stage 22:>                                                        (0 + 2) / 13][Stage 22:====>                                                    (1 + 2) / 13][Stage 22:========>                                                (2 + 2) / 13][Stage 22:=============>                                           (3 + 2) / 13][Stage 22:=================>                                       (4 + 2) / 13][Stage 22:=====================>                                   (5 + 2) / 13][Stage 22:==========================>                              (6 + 2) / 13][Stage 22:==============================>                          (7 + 2) / 13][Stage 22:===================================>                     (8 + 2) / 13][Stage 22:=======================================>                 (9 + 2) / 13][Stage 22:===========================================>            (10 + 2) / 13][Stage 22:===============================================>        (11 + 2) / 13][Stage 22:===================================================>    (12 + 1) / 13]                                                                                [Stage 29:>                                                         (0 + 1) / 1]                                                                                [Stage 34:>                                                        (0 + 2) / 26][Stage 34:>                (0 + 2) / 26][Stage 35:>                (0 + 0) / 13][Stage 34:=>               (2 + 2) / 26][Stage 35:>                (0 + 0) / 13][Stage 34:==>              (4 + 2) / 26][Stage 35:>                (0 + 0) / 13][Stage 34:===>             (5 + 2) / 26][Stage 35:>                (0 + 0) / 13][Stage 34:===>             (6 + 2) / 26][Stage 35:>                (0 + 0) / 13][Stage 34:=====>           (8 + 2) / 26][Stage 35:>                (0 + 0) / 13][Stage 34:======>         (10 + 2) / 26][Stage 35:>                (0 + 0) / 13][Stage 34:=======>        (12 + 2) / 26][Stage 35:>                (0 + 0) / 13][Stage 34:========>       (13 + 2) / 26][Stage 35:>                (0 + 0) / 13][Stage 34:========>       (14 + 2) / 26][Stage 35:>                (0 + 0) / 13][Stage 34:=========>      (15 + 2) / 26][Stage 35:>                (0 + 0) / 13][Stage 34:=========>      (16 + 2) / 26][Stage 35:>                (0 + 0) / 13][Stage 34:==========>     (17 + 2) / 26][Stage 35:>                (0 + 0) / 13][Stage 34:===========>    (18 + 2) / 26][Stage 35:>                (0 + 0) / 13][Stage 34:===========>    (19 + 2) / 26][Stage 35:>                (0 + 0) / 13][Stage 34:============>   (20 + 2) / 26][Stage 35:>                (0 + 0) / 13][Stage 34:============>   (21 + 2) / 26][Stage 35:>                (0 + 0) / 13][Stage 34:=============>  (22 + 2) / 26][Stage 35:>                (0 + 0) / 13][Stage 34:==============> (23 + 2) / 26][Stage 35:>                (0 + 0) / 13][Stage 34:==============> (24 + 2) / 26][Stage 35:>                (0 + 0) / 13][Stage 34:===============>(25 + 1) / 26][Stage 35:>                (0 + 1) / 13][Stage 35:>                                                        (0 + 2) / 13][Stage 35:====>                                                    (1 + 2) / 13][Stage 35:========>                                                (2 + 2) / 13][Stage 35:=============>                                           (3 + 2) / 13][Stage 35:=================>                                       (4 + 2) / 13][Stage 35:=====================>                                   (5 + 2) / 13][Stage 35:==========================>                              (6 + 2) / 13][Stage 35:===================================>                     (8 + 2) / 13][Stage 35:=======================================>                 (9 + 2) / 13][Stage 35:===========================================>            (10 + 2) / 13][Stage 35:===============================================>        (11 + 2) / 13][Stage 35:===================================================>    (12 + 1) / 13]                                                                                [Stage 42:>                                                         (0 + 1) / 1][Stage 42:>   (0 + 1) / 1][Stage 43:>   (0 + 1) / 1][Stage 44:>   (0 + 0) / 2]                                                                                [Stage 47:>                                                         (0 + 1) / 1]                                                                                === top 10 PageRank (GraphX) ===
+S-CAS-002        1.7272  Casablanca
+S-CAS-001        1.6835  Casablanca
+S-CAS-005        1.5867  Casablanca
+S-CAS-128        1.5804  Casablanca
+S-CAS-003        1.5735  Casablanca
+S-MAR-001        1.5687  Marrakech
+S-CAS-070        1.5564  Casablanca
+S-RAB-001        1.5315  Rabat
+S-TNG-001        1.5308  Tanger
+S-RAB-002        1.5249  Rabat
+[Stage 4143:>                                                       (0 + 1) / 1]                                                                                [Stage 4152:>                                                       (0 + 2) / 2]                                                                                === composantes connexes : 4 ===
+[Stage 4191:>                                                       (0 + 1) / 1]                                                                                [Stage 4192:>                                                      (0 + 2) / 13][Stage 4192:========>                                              (2 + 2) / 13][Stage 4192:================>                                      (4 + 2) / 13][Stage 4192:=========================>                             (6 + 2) / 13][Stage 4192:=========================>                             (6 + 3) / 13][Stage 4192:=================================>                     (8 + 2) / 13][Stage 4192:=================================>                     (8 + 3) / 13][Stage 4192:======================================>                (9 + 2) / 13][Stage 4192:=========================================>            (10 + 2) / 13][Stage 4192:=============================================>        (11 + 2) / 13][Stage 4192:=================================================>    (12 + 1) / 13]                                                                                [Stage 4199:>                                                       (0 + 1) / 1]                                                                                === shortestPaths vers : S-CAS-001, S-RAB-001 ===
+[Stage 4215:>                                                       (0 + 1) / 1]                                                                                [Stage 4253:>                                                       (0 + 2) / 2][Stage 4253:============================>                           (1 + 1) / 2]                                                                                === ASSERT OK : 2229 métriques écrites dans s3a://lake/gold/graph_analysis/graphx_metrics ===
+[Stage 4255:>                                                      (0 + 2) / 26][Stage 4255:>              (0 + 2) / 26][Stage 4256:>              (0 + 0) / 13][Stage 4255:=>             (2 + 2) / 26][Stage 4256:>              (0 + 0) / 13][Stage 4255:==>            (4 + 2) / 26][Stage 4256:>              (0 + 0) / 13][Stage 4255:===>           (6 + 2) / 26][Stage 4256:>              (0 + 0) / 13][Stage 4255:====>          (7 + 2) / 26][Stage 4256:>              (0 + 0) / 13][Stage 4255:====>          (8 + 2) / 26][Stage 4256:>              (0 + 0) / 13][Stage 4255:=====>         (9 + 3) / 26][Stage 4256:>              (0 + 0) / 13][Stage 4255:=====>        (10 + 2) / 26][Stage 4256:>              (0 + 0) / 13][Stage 4255:======>       (12 + 2) / 26][Stage 4256:>              (0 + 0) / 13][Stage 4255:=======>      (13 + 2) / 26][Stage 4256:>              (0 + 0) / 13][Stage 4255:=======>      (14 + 2) / 26][Stage 4256:>              (0 + 0) / 13][Stage 4255:=======>      (14 + 3) / 26][Stage 4256:>              (0 + 0) / 13][Stage 4255:========>     (16 + 2) / 26][Stage 4256:>              (0 + 0) / 13][Stage 4255:=========>    (18 + 2) / 26][Stage 4256:>              (0 + 0) / 13][Stage 4255:==========>   (19 + 2) / 26][Stage 4256:>              (0 + 0) / 13][Stage 4255:==========>   (20 + 2) / 26][Stage 4256:>              (0 + 0) / 13][Stage 4255:===========>  (22 + 2) / 26][Stage 4256:>              (0 + 0) / 13][Stage 4255:============> (24 + 2) / 26][Stage 4256:>              (0 + 0) / 13][Stage 4256:>                                                      (0 + 2) / 13][Stage 4256:========>                                              (2 + 2) / 13][Stage 4256:============>                                          (3 + 2) / 13][Stage 4256:================>                                      (4 + 2) / 13][Stage 4256:=========================>                             (6 + 2) / 13][Stage 4256:=================================>                     (8 + 2) / 13][Stage 4256:=========================================>            (10 + 2) / 13][Stage 4256:=================================================>    (12 + 1) / 13]                                                                                sommets=400 arêtes=22656 composantes=4 refs=ArrayBuffer(S-CAS-001, S-RAB-001)

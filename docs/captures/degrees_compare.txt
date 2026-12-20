@@ -1,0 +1,30 @@
+=== COMPARAISON DES DEGRES - GraphFrames vs GraphX (Partie 6) ===
+
+Les deux jobs reconstruisent le meme graphe a partir du meme Silver :
+  400 sommets, 22 656 aretes (boucles exclues des deux cotes,
+  filtrage orphelines identique).
+Donc : inDegrees/outDegrees (GraphFrames, part6_graphframes.py) et
+degrees (GraphX, part6_graphx.scala) coincident station par station.
+Les ecarts ne portent que sur les algorithmes iteratifs (PageRank) :
+  top 10 identique, ecart max 1.7 %, rangs 5-6 et 8-10 inverses
+  (voir part6_graphframes_console.log L322+ et part6_graphx_console.log L493+).
+
+--- Top 10 degres ponderes (nb de trajets, aretes non boucle) ---
+Station     | Degre | Ville
+S-MAR-004   |  1871 | Marrakech
+S-MAR-002   |  1739 | Marrakech
+S-CAS-001   |  1474 | Casablanca
+S-MAR-005   |  1465 | Marrakech
+S-CAS-002   |  1398 | Casablanca   (rang 1 PageRank : 1.7052 GF / 1.7272 GX)
+S-MAR-001   |  1287 | Marrakech
+S-RAB-001   |  1240 | Rabat        (rang 8 PageRank)
+S-RAB-002   |  1143 | Rabat        (rang 9 PageRank)
+S-TNG-001   |  1056 | Tanger       (rang 10 PageRank)
+S-MAR-008   |   992 | Marrakech
+
+Note : degres recalcules sur les 427 fichiers Silver de l'etat du run
+GraphFrames (meme filtrage que part6_graphframes.py : ENDED, boucles
+exclues, extremitees dans le referentiel) ; les memes valeurs sont
+exportees par les deux jobs dans lake/gold/graph_analysis
+(metrics GF + graphx_metrics GX, part6_graphframes_console.log /
+part6_graphx_console.log).

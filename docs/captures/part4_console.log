@@ -1,0 +1,437 @@
+:: loading settings :: url = jar:file:/opt/bitnami/spark/jars/ivy-2.5.1.jar!/org/apache/ivy/core/settings/ivysettings.xml
+Ivy Default Cache set to: /root/.ivy2/cache
+The jars for the packages stored in: /root/.ivy2/jars
+org.apache.spark#spark-sql-kafka-0-10_2.12 added as a dependency
+org.apache.hadoop#hadoop-aws added as a dependency
+com.amazonaws#aws-java-sdk-bundle added as a dependency
+:: resolving dependencies :: org.apache.spark#spark-submit-parent-e87787ea-6dd8-4c69-be39-bc346cd55449;1.0
+	confs: [default]
+	found org.apache.spark#spark-sql-kafka-0-10_2.12;3.5.6 in central
+	found org.apache.spark#spark-token-provider-kafka-0-10_2.12;3.5.6 in central
+	found org.apache.kafka#kafka-clients;3.4.1 in central
+	found org.lz4#lz4-java;1.8.0 in central
+	found org.xerial.snappy#snappy-java;1.1.10.5 in central
+	found org.slf4j#slf4j-api;2.0.7 in central
+	found org.apache.hadoop#hadoop-client-runtime;3.3.4 in central
+	found org.apache.hadoop#hadoop-client-api;3.3.4 in central
+	found commons-logging#commons-logging;1.1.3 in central
+	found com.google.code.findbugs#jsr305;3.0.0 in central
+	found org.apache.commons#commons-pool2;2.11.1 in central
+	found org.apache.hadoop#hadoop-aws;3.3.4 in central
+	found com.amazonaws#aws-java-sdk-bundle;1.12.262 in central
+	found org.wildfly.openssl#wildfly-openssl;1.0.7.Final in central
+:: resolution report :: resolve 2055ms :: artifacts dl 52ms
+	:: modules in use:
+	com.amazonaws#aws-java-sdk-bundle;1.12.262 from central in [default]
+	com.google.code.findbugs#jsr305;3.0.0 from central in [default]
+	commons-logging#commons-logging;1.1.3 from central in [default]
+	org.apache.commons#commons-pool2;2.11.1 from central in [default]
+	org.apache.hadoop#hadoop-aws;3.3.4 from central in [default]
+	org.apache.hadoop#hadoop-client-api;3.3.4 from central in [default]
+	org.apache.hadoop#hadoop-client-runtime;3.3.4 from central in [default]
+	org.apache.kafka#kafka-clients;3.4.1 from central in [default]
+	org.apache.spark#spark-sql-kafka-0-10_2.12;3.5.6 from central in [default]
+	org.apache.spark#spark-token-provider-kafka-0-10_2.12;3.5.6 from central in [default]
+	org.lz4#lz4-java;1.8.0 from central in [default]
+	org.slf4j#slf4j-api;2.0.7 from central in [default]
+	org.wildfly.openssl#wildfly-openssl;1.0.7.Final from central in [default]
+	org.xerial.snappy#snappy-java;1.1.10.5 from central in [default]
+	---------------------------------------------------------------------
+	|                  |            modules            ||   artifacts   |
+	|       conf       | number| search|dwnlded|evicted|| number|dwnlded|
+	---------------------------------------------------------------------
+	|      default     |   14  |   0   |   0   |   0   ||   14  |   0   |
+	---------------------------------------------------------------------
+:: retrieving :: org.apache.spark#spark-submit-parent-e87787ea-6dd8-4c69-be39-bc346cd55449
+	confs: [default]
+	0 artifacts copied, 14 already retrieved (0kB/25ms)
+26/12/20 14:02:02 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/20 14:02:06 INFO SparkContext: Running Spark version 3.5.6
+26/12/20 14:02:06 INFO SparkContext: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/20 14:02:06 INFO SparkContext: Java version 17.0.15
+26/12/20 14:02:06 INFO ResourceUtils: ==============================================================
+26/12/20 14:02:06 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/20 14:02:06 INFO ResourceUtils: ==============================================================
+26/12/20 14:02:06 INFO SparkContext: Submitted application: Pedali Part4 Streaming
+26/12/20 14:02:06 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(memory -> name: memory, amount: 768, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/20 14:02:07 INFO ResourceProfile: Limiting resource is cpu
+26/12/20 14:02:07 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/20 14:02:07 INFO SecurityManager: Changing view acls to: root,spark
+26/12/20 14:02:07 INFO SecurityManager: Changing modify acls to: root,spark
+26/12/20 14:02:07 INFO SecurityManager: Changing view acls groups to: 
+26/12/20 14:02:07 INFO SecurityManager: Changing modify acls groups to: 
+26/12/20 14:02:07 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: root, spark; groups with view permissions: EMPTY; users with modify permissions: root, spark; groups with modify permissions: EMPTY
+26/12/20 14:02:08 INFO Utils: Successfully started service 'sparkDriver' on port 39305.
+26/12/20 14:02:08 INFO SparkEnv: Registering MapOutputTracker
+26/12/20 14:02:08 INFO SparkEnv: Registering BlockManagerMaster
+26/12/20 14:02:08 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/20 14:02:08 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/20 14:02:08 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/20 14:02:08 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-b3534fb3-537a-4148-91af-5b88585aa5d9
+26/12/20 14:02:08 INFO MemoryStore: MemoryStore started with capacity 127.2 MiB
+26/12/20 14:02:08 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/20 14:02:09 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/12/20 14:02:09 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/20 14:02:09 INFO SparkContext: Added JAR file:///root/.ivy2/jars/org.apache.spark_spark-sql-kafka-0-10_2.12-3.5.6.jar at spark://d20150e810fa:39305/jars/org.apache.spark_spark-sql-kafka-0-10_2.12-3.5.6.jar with timestamp 1797775326709
+26/12/20 14:02:09 INFO SparkContext: Added JAR file:///root/.ivy2/jars/org.apache.hadoop_hadoop-aws-3.3.4.jar at spark://d20150e810fa:39305/jars/org.apache.hadoop_hadoop-aws-3.3.4.jar with timestamp 1797775326709
+26/12/20 14:02:09 INFO SparkContext: Added JAR file:///root/.ivy2/jars/com.amazonaws_aws-java-sdk-bundle-1.12.262.jar at spark://d20150e810fa:39305/jars/com.amazonaws_aws-java-sdk-bundle-1.12.262.jar with timestamp 1797775326709
+26/12/20 14:02:09 INFO SparkContext: Added JAR file:///root/.ivy2/jars/org.apache.spark_spark-token-provider-kafka-0-10_2.12-3.5.6.jar at spark://d20150e810fa:39305/jars/org.apache.spark_spark-token-provider-kafka-0-10_2.12-3.5.6.jar with timestamp 1797775326709
+26/12/20 14:02:09 INFO SparkContext: Added JAR file:///root/.ivy2/jars/org.apache.kafka_kafka-clients-3.4.1.jar at spark://d20150e810fa:39305/jars/org.apache.kafka_kafka-clients-3.4.1.jar with timestamp 1797775326709
+26/12/20 14:02:09 INFO SparkContext: Added JAR file:///root/.ivy2/jars/com.google.code.findbugs_jsr305-3.0.0.jar at spark://d20150e810fa:39305/jars/com.google.code.findbugs_jsr305-3.0.0.jar with timestamp 1797775326709
+26/12/20 14:02:09 INFO SparkContext: Added JAR file:///root/.ivy2/jars/org.apache.commons_commons-pool2-2.11.1.jar at spark://d20150e810fa:39305/jars/org.apache.commons_commons-pool2-2.11.1.jar with timestamp 1797775326709
+26/12/20 14:02:09 INFO SparkContext: Added JAR file:///root/.ivy2/jars/org.apache.hadoop_hadoop-client-runtime-3.3.4.jar at spark://d20150e810fa:39305/jars/org.apache.hadoop_hadoop-client-runtime-3.3.4.jar with timestamp 1797775326709
+26/12/20 14:02:09 INFO SparkContext: Added JAR file:///root/.ivy2/jars/org.lz4_lz4-java-1.8.0.jar at spark://d20150e810fa:39305/jars/org.lz4_lz4-java-1.8.0.jar with timestamp 1797775326709
+26/12/20 14:02:09 INFO SparkContext: Added JAR file:///root/.ivy2/jars/org.xerial.snappy_snappy-java-1.1.10.5.jar at spark://d20150e810fa:39305/jars/org.xerial.snappy_snappy-java-1.1.10.5.jar with timestamp 1797775326709
+26/12/20 14:02:09 INFO SparkContext: Added JAR file:///root/.ivy2/jars/org.slf4j_slf4j-api-2.0.7.jar at spark://d20150e810fa:39305/jars/org.slf4j_slf4j-api-2.0.7.jar with timestamp 1797775326709
+26/12/20 14:02:09 INFO SparkContext: Added JAR file:///root/.ivy2/jars/org.apache.hadoop_hadoop-client-api-3.3.4.jar at spark://d20150e810fa:39305/jars/org.apache.hadoop_hadoop-client-api-3.3.4.jar with timestamp 1797775326709
+26/12/20 14:02:09 INFO SparkContext: Added JAR file:///root/.ivy2/jars/commons-logging_commons-logging-1.1.3.jar at spark://d20150e810fa:39305/jars/commons-logging_commons-logging-1.1.3.jar with timestamp 1797775326709
+26/12/20 14:02:09 INFO SparkContext: Added JAR file:///root/.ivy2/jars/org.wildfly.openssl_wildfly-openssl-1.0.7.Final.jar at spark://d20150e810fa:39305/jars/org.wildfly.openssl_wildfly-openssl-1.0.7.Final.jar with timestamp 1797775326709
+26/12/20 14:02:09 INFO SparkContext: Added file file:///root/.ivy2/jars/org.apache.spark_spark-sql-kafka-0-10_2.12-3.5.6.jar at spark://d20150e810fa:39305/files/org.apache.spark_spark-sql-kafka-0-10_2.12-3.5.6.jar with timestamp 1797775326709
+26/12/20 14:02:09 INFO Utils: Copying /root/.ivy2/jars/org.apache.spark_spark-sql-kafka-0-10_2.12-3.5.6.jar to /tmp/spark-711de3fd-d8bf-4a9d-954f-8838fc38a0d6/userFiles-40b74be2-5dff-4b98-8c0b-096163ad6285/org.apache.spark_spark-sql-kafka-0-10_2.12-3.5.6.jar
+26/12/20 14:02:09 INFO SparkContext: Added file file:///root/.ivy2/jars/org.apache.hadoop_hadoop-aws-3.3.4.jar at spark://d20150e810fa:39305/files/org.apache.hadoop_hadoop-aws-3.3.4.jar with timestamp 1797775326709
+26/12/20 14:02:09 INFO Utils: Copying /root/.ivy2/jars/org.apache.hadoop_hadoop-aws-3.3.4.jar to /tmp/spark-711de3fd-d8bf-4a9d-954f-8838fc38a0d6/userFiles-40b74be2-5dff-4b98-8c0b-096163ad6285/org.apache.hadoop_hadoop-aws-3.3.4.jar
+26/12/20 14:02:09 INFO SparkContext: Added file file:///root/.ivy2/jars/com.amazonaws_aws-java-sdk-bundle-1.12.262.jar at spark://d20150e810fa:39305/files/com.amazonaws_aws-java-sdk-bundle-1.12.262.jar with timestamp 1797775326709
+26/12/20 14:02:09 INFO Utils: Copying /root/.ivy2/jars/com.amazonaws_aws-java-sdk-bundle-1.12.262.jar to /tmp/spark-711de3fd-d8bf-4a9d-954f-8838fc38a0d6/userFiles-40b74be2-5dff-4b98-8c0b-096163ad6285/com.amazonaws_aws-java-sdk-bundle-1.12.262.jar
+26/12/20 14:02:18 INFO SparkContext: Added file file:///root/.ivy2/jars/org.apache.spark_spark-token-provider-kafka-0-10_2.12-3.5.6.jar at spark://d20150e810fa:39305/files/org.apache.spark_spark-token-provider-kafka-0-10_2.12-3.5.6.jar with timestamp 1797775326709
+26/12/20 14:02:18 INFO Utils: Copying /root/.ivy2/jars/org.apache.spark_spark-token-provider-kafka-0-10_2.12-3.5.6.jar to /tmp/spark-711de3fd-d8bf-4a9d-954f-8838fc38a0d6/userFiles-40b74be2-5dff-4b98-8c0b-096163ad6285/org.apache.spark_spark-token-provider-kafka-0-10_2.12-3.5.6.jar
+26/12/20 14:02:18 INFO SparkContext: Added file file:///root/.ivy2/jars/org.apache.kafka_kafka-clients-3.4.1.jar at spark://d20150e810fa:39305/files/org.apache.kafka_kafka-clients-3.4.1.jar with timestamp 1797775326709
+26/12/20 14:02:18 INFO Utils: Copying /root/.ivy2/jars/org.apache.kafka_kafka-clients-3.4.1.jar to /tmp/spark-711de3fd-d8bf-4a9d-954f-8838fc38a0d6/userFiles-40b74be2-5dff-4b98-8c0b-096163ad6285/org.apache.kafka_kafka-clients-3.4.1.jar
+26/12/20 14:02:18 INFO SparkContext: Added file file:///root/.ivy2/jars/com.google.code.findbugs_jsr305-3.0.0.jar at spark://d20150e810fa:39305/files/com.google.code.findbugs_jsr305-3.0.0.jar with timestamp 1797775326709
+26/12/20 14:02:18 INFO Utils: Copying /root/.ivy2/jars/com.google.code.findbugs_jsr305-3.0.0.jar to /tmp/spark-711de3fd-d8bf-4a9d-954f-8838fc38a0d6/userFiles-40b74be2-5dff-4b98-8c0b-096163ad6285/com.google.code.findbugs_jsr305-3.0.0.jar
+26/12/20 14:02:18 INFO SparkContext: Added file file:///root/.ivy2/jars/org.apache.commons_commons-pool2-2.11.1.jar at spark://d20150e810fa:39305/files/org.apache.commons_commons-pool2-2.11.1.jar with timestamp 1797775326709
+26/12/20 14:02:18 INFO Utils: Copying /root/.ivy2/jars/org.apache.commons_commons-pool2-2.11.1.jar to /tmp/spark-711de3fd-d8bf-4a9d-954f-8838fc38a0d6/userFiles-40b74be2-5dff-4b98-8c0b-096163ad6285/org.apache.commons_commons-pool2-2.11.1.jar
+26/12/20 14:02:18 INFO SparkContext: Added file file:///root/.ivy2/jars/org.apache.hadoop_hadoop-client-runtime-3.3.4.jar at spark://d20150e810fa:39305/files/org.apache.hadoop_hadoop-client-runtime-3.3.4.jar with timestamp 1797775326709
+26/12/20 14:02:18 INFO Utils: Copying /root/.ivy2/jars/org.apache.hadoop_hadoop-client-runtime-3.3.4.jar to /tmp/spark-711de3fd-d8bf-4a9d-954f-8838fc38a0d6/userFiles-40b74be2-5dff-4b98-8c0b-096163ad6285/org.apache.hadoop_hadoop-client-runtime-3.3.4.jar
+26/12/20 14:02:19 INFO SparkContext: Added file file:///root/.ivy2/jars/org.lz4_lz4-java-1.8.0.jar at spark://d20150e810fa:39305/files/org.lz4_lz4-java-1.8.0.jar with timestamp 1797775326709
+26/12/20 14:02:19 INFO Utils: Copying /root/.ivy2/jars/org.lz4_lz4-java-1.8.0.jar to /tmp/spark-711de3fd-d8bf-4a9d-954f-8838fc38a0d6/userFiles-40b74be2-5dff-4b98-8c0b-096163ad6285/org.lz4_lz4-java-1.8.0.jar
+26/12/20 14:02:19 INFO SparkContext: Added file file:///root/.ivy2/jars/org.xerial.snappy_snappy-java-1.1.10.5.jar at spark://d20150e810fa:39305/files/org.xerial.snappy_snappy-java-1.1.10.5.jar with timestamp 1797775326709
+26/12/20 14:02:19 INFO Utils: Copying /root/.ivy2/jars/org.xerial.snappy_snappy-java-1.1.10.5.jar to /tmp/spark-711de3fd-d8bf-4a9d-954f-8838fc38a0d6/userFiles-40b74be2-5dff-4b98-8c0b-096163ad6285/org.xerial.snappy_snappy-java-1.1.10.5.jar
+26/12/20 14:02:19 INFO SparkContext: Added file file:///root/.ivy2/jars/org.slf4j_slf4j-api-2.0.7.jar at spark://d20150e810fa:39305/files/org.slf4j_slf4j-api-2.0.7.jar with timestamp 1797775326709
+26/12/20 14:02:19 INFO Utils: Copying /root/.ivy2/jars/org.slf4j_slf4j-api-2.0.7.jar to /tmp/spark-711de3fd-d8bf-4a9d-954f-8838fc38a0d6/userFiles-40b74be2-5dff-4b98-8c0b-096163ad6285/org.slf4j_slf4j-api-2.0.7.jar
+26/12/20 14:02:19 INFO SparkContext: Added file file:///root/.ivy2/jars/org.apache.hadoop_hadoop-client-api-3.3.4.jar at spark://d20150e810fa:39305/files/org.apache.hadoop_hadoop-client-api-3.3.4.jar with timestamp 1797775326709
+26/12/20 14:02:19 INFO Utils: Copying /root/.ivy2/jars/org.apache.hadoop_hadoop-client-api-3.3.4.jar to /tmp/spark-711de3fd-d8bf-4a9d-954f-8838fc38a0d6/userFiles-40b74be2-5dff-4b98-8c0b-096163ad6285/org.apache.hadoop_hadoop-client-api-3.3.4.jar
+26/12/20 14:02:20 INFO SparkContext: Added file file:///root/.ivy2/jars/commons-logging_commons-logging-1.1.3.jar at spark://d20150e810fa:39305/files/commons-logging_commons-logging-1.1.3.jar with timestamp 1797775326709
+26/12/20 14:02:20 INFO Utils: Copying /root/.ivy2/jars/commons-logging_commons-logging-1.1.3.jar to /tmp/spark-711de3fd-d8bf-4a9d-954f-8838fc38a0d6/userFiles-40b74be2-5dff-4b98-8c0b-096163ad6285/commons-logging_commons-logging-1.1.3.jar
+26/12/20 14:02:20 INFO SparkContext: Added file file:///root/.ivy2/jars/org.wildfly.openssl_wildfly-openssl-1.0.7.Final.jar at spark://d20150e810fa:39305/files/org.wildfly.openssl_wildfly-openssl-1.0.7.Final.jar with timestamp 1797775326709
+26/12/20 14:02:20 INFO Utils: Copying /root/.ivy2/jars/org.wildfly.openssl_wildfly-openssl-1.0.7.Final.jar to /tmp/spark-711de3fd-d8bf-4a9d-954f-8838fc38a0d6/userFiles-40b74be2-5dff-4b98-8c0b-096163ad6285/org.wildfly.openssl_wildfly-openssl-1.0.7.Final.jar
+26/12/20 14:02:20 INFO StandaloneAppClient$ClientEndpoint: Connecting to master spark://spark-master:7077...
+26/12/20 14:02:20 INFO TransportClientFactory: Successfully created connection to spark-master/172.18.0.4:7077 after 79 ms (0 ms spent in bootstraps)
+26/12/20 14:02:21 INFO StandaloneSchedulerBackend: Connected to Spark cluster with app ID app-20261220140221-0005
+26/12/20 14:02:21 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 38785.
+26/12/20 14:02:21 INFO NettyBlockTransferService: Server created on d20150e810fa:38785
+26/12/20 14:02:21 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/20 14:02:21 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, d20150e810fa, 38785, None)
+26/12/20 14:02:21 INFO BlockManagerMasterEndpoint: Registering block manager d20150e810fa:38785 with 127.2 MiB RAM, BlockManagerId(driver, d20150e810fa, 38785, None)
+26/12/20 14:02:21 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, d20150e810fa, 38785, None)
+26/12/20 14:02:21 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, d20150e810fa, 38785, None)
+26/12/20 14:02:21 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261220140221-0005/0 on worker-20261220131043-172.18.0.6-42311 (172.18.0.6:42311) with 2 core(s)
+26/12/20 14:02:21 INFO StandaloneSchedulerBackend: Granted executor ID app-20261220140221-0005/0 on hostPort 172.18.0.6:42311 with 2 core(s), 768.0 MiB RAM
+26/12/20 14:02:21 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261220140221-0005/1 on worker-20261220131041-172.18.0.5-40879 (172.18.0.5:40879) with 2 core(s)
+26/12/20 14:02:21 INFO StandaloneSchedulerBackend: Granted executor ID app-20261220140221-0005/1 on hostPort 172.18.0.5:40879 with 2 core(s), 768.0 MiB RAM
+26/12/20 14:02:22 INFO StandaloneSchedulerBackend: SchedulerBackend is ready for scheduling beginning after reached minRegisteredResourcesRatio: 0.0
+26/12/20 14:02:22 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261220140221-0005/0 is now RUNNING
+26/12/20 14:02:37 WARN MetricsConfig: Cannot locate configuration: tried hadoop-metrics2-s3a-file-system.properties,hadoop-metrics2.properties
+26/12/20 14:02:44 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+26/12/20 14:02:50 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+26/12/20 14:02:53 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+=== Partie 4 : 420s de streaming (UI : http://localhost:4040, onglet Streaming) ===
+-------------------------------------------
+Batch: 1
+-------------------------------------------
++------------+-------+----------+------------+-------------+-----------+----------+--------+----------+-----------+-----------+---------+-------------------+
+|trip_id     |user_id|vehicle_id|vehicle_type|start_station|end_station|city      |status  |duration_s|distance_km|battery_pct|price_mad|event_time         |
++------------+-------+----------+------------+-------------+-----------+----------+--------+----------+-----------+-----------+---------+-------------------+
+|T-9777272745|U-36740|V-EB-1038 |EBIKE       |S-CAS-114    |NULL       |Casablanca|UNLOCKED|NULL      |NULL       |39         |NULL     |2026-12-20 13:55:41|
+|T-9777272422|U-13094|V-SC-0475 |SCOOTER     |S-MAR-056    |NULL       |Marrakech |UNLOCKED|NULL      |NULL       |33         |NULL     |2026-12-20 13:55:41|
+|T-9777274036|U-33313|V-BK-0844 |BIKE        |S-TNG-013    |NULL       |Tanger    |RESERVED|NULL      |NULL       |NULL       |NULL     |2026-12-20 13:53:45|
+|T-9777274425|U-25829|V-SC-0372 |SCOOTER     |S-RAB-016    |NULL       |Rabat     |RESERVED|NULL      |NULL       |63         |NULL     |2026-12-20 13:54:44|
+|T-9777273146|U-40247|V-EB-0800 |EBIKE       |S-MAR-002    |NULL       |Marrakech |UNLOCKED|NULL      |NULL       |22         |NULL     |2026-12-20 13:55:41|
+|T-9777267224|U-42719|V-EB-1048 |EBIKE       |S-CAS-009    |S-CAS-014  |Casablanca|ENDED   |1085      |4.1        |29         |16.66    |2026-12-20 13:55:42|
+|T-9777274841|U-49856|V-EB-0132 |EBIKE       |S-MAR-061    |NULL       |Marrakech |RESERVED|NULL      |NULL       |27         |NULL     |2026-12-20 13:55:42|
+|T-9777272222|U-46057|V-EB-0499 |EBIKE       |S-MAR-065    |NULL       |Marrakech |UNLOCKED|NULL      |NULL       |95         |NULL     |2026-12-20 13:55:42|
+|T-9777272750|U-21892|V-EB-0457 |EBIKE       |S-CAS-053    |S-CAS-084  |Casablanca|ENDED   |130       |0.4        |63         |5.52     |2026-12-20 13:55:42|
+|T-9777274842|U-37083|V-EB-0377 |EBIKE       |S-CAS-073    |NULL       |Casablanca|RESERVED|NULL      |NULL       |27         |NULL     |2026-12-20 13:55:42|
++------------+-------+----------+------------+-------------+-----------+----------+--------+----------+-----------+-----------+---------+-------------------+
+only showing top 10 rows
+
+26/12/20 14:04:45 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 117085 milliseconds
+26/12/20 14:04:46 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 115619 milliseconds
+26/12/20 14:04:47 WARN AdminClientConfig: These configurations '[key.deserializer, value.deserializer, enable.auto.commit, max.poll.records, auto.offset.reset]' were supplied but are not used yet.
+26/12/20 14:04:47 WARN AdminClientConfig: These configurations '[key.deserializer, value.deserializer, enable.auto.commit, max.poll.records, auto.offset.reset]' were supplied but are not used yet.
+26/12/20 14:05:00 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 13342 milliseconds
+-------------------------------------------
+Batch: 0
+-------------------------------------------
+-------------------------------------------
+Batch: 2
+-------------------------------------------
++----------+--------------+-----+
+|city      |status        |count|
++----------+--------------+-----+
+|Marrakech |FAULT_REPORTED|116  |
+|Marrakech |RESERVED      |4204 |
+|Tanger    |ENDED         |2884 |
+|Rabat     |CANCELLED     |204  |
+|Tanger    |RESERVED      |3158 |
+|Casablanca|ENDED         |5968 |
+|Marrakech |CANCELLED     |229  |
+|Casablanca|UNLOCKED      |6224 |
+|Casablanca|FAULT_REPORTED|143  |
+|Tanger    |UNLOCKED      |2967 |
+|Rabat     |ENDED         |3591 |
+|Casablanca|CANCELLED     |406  |
+|Tanger    |CANCELLED     |191  |
+|Marrakech |UNLOCKED      |3941 |
+|Rabat     |FAULT_REPORTED|103  |
+|Tanger    |FAULT_REPORTED|75   |
+|Rabat     |UNLOCKED      |3596 |
+|Marrakech |ENDED         |3652 |
+|Rabat     |RESERVED      |3790 |
+|Casablanca|RESERVED      |6707 |
++----------+--------------+-----+
+
+26/12/20 14:06:14 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 199079 milliseconds
+26/12/20 14:06:14 WARN AdminClientConfig: These configurations '[key.deserializer, value.deserializer, enable.auto.commit, max.poll.records, auto.offset.reset]' were supplied but are not used yet.
++------------+-------+----------+------------+-------------+-----------+----------+---------+----------+-----------+-----------+---------+-------------------+
+|trip_id     |user_id|vehicle_id|vehicle_type|start_station|end_station|city      |status   |duration_s|distance_km|battery_pct|price_mad|event_time         |
++------------+-------+----------+------------+-------------+-----------+----------+---------+----------+-----------+-----------+---------+-------------------+
+|T-9777275758|U-30543|V-SC-0912 |SCOOTER     |S-TNG-001    |NULL       |Tanger    |RESERVED |NULL      |NULL       |68         |NULL     |2026-12-20 13:57:57|
+|T-9777273913|U-21973|V-SC-0242 |SCOOTER     |S-MAR-018    |NULL       |Marrakech |UNLOCKED |NULL      |NULL       |37         |NULL     |2026-12-20 13:56:41|
+|T-9777256098|U-24608|V-EB-0239 |EBIKE       |S-TNG-067    |S-TNG-066  |Tanger    |ENDED    |2812      |10.8       |33         |36.81    |2026-12-20 13:57:57|
+|T-9777274327|U-36999|V-SC-0907 |SCOOTER     |S-CAS-055    |NULL       |Casablanca|CANCELLED|NULL      |NULL       |53         |NULL     |2026-12-20 13:57:57|
+|T-9777271053|U-48444|V-SC-0812 |SCOOTER     |S-MAR-031    |S-MAR-028  |Marrakech |ENDED    |323       |1.1        |83         |9.84     |2026-12-20 13:57:57|
+|T-9777275761|U-31622|V-BK-0321 |BIKE        |S-TNG-037    |NULL       |Tanger    |RESERVED |NULL      |NULL       |NULL       |NULL     |2026-12-20 13:57:58|
+|T-9777274510|U-40500|V-SC-0890 |SCOOTER     |S-RAB-077    |NULL       |Rabat     |UNLOCKED |NULL      |NULL       |84         |NULL     |2026-12-20 13:57:58|
+|T-9777270805|U-27613|V-SC-0394 |SCOOTER     |S-RAB-027    |S-RAB-057  |Rabat     |ENDED    |320       |1.1        |89         |9.8      |2026-12-20 13:57:58|
+|T-9777275762|U-31234|V-EB-0968 |EBIKE       |S-TNG-061    |NULL       |Tanger    |RESERVED |NULL      |NULL       |25         |NULL     |2026-12-20 13:57:58|
+|T-9777275763|U-40701|V-BK-0005 |BIKE        |S-MAR-001    |NULL       |Marrakech |RESERVED |NULL      |NULL       |NULL       |NULL     |2026-12-20 13:57:58|
++------------+-------+----------+------------+-------------+-----------+----------+---------+----------+-----------+-----------+---------+-------------------+
+only showing top 10 rows
+
+26/12/20 14:06:15 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 75056 milliseconds
+26/12/20 14:06:15 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 89897 milliseconds
+-------------------------------------------
+Batch: 3
+-------------------------------------------
++------------+-------+----------+------------+-------------+-----------+----------+--------+----------+-----------+-----------+---------+-------------------+
+|trip_id     |user_id|vehicle_id|vehicle_type|start_station|end_station|city      |status  |duration_s|distance_km|battery_pct|price_mad|event_time         |
++------------+-------+----------+------------+-------------+-----------+----------+--------+----------+-----------+-----------+---------+-------------------+
+|T-9777265991|U-41407|V-SC-0046 |SCOOTER     |S-MAR-017    |S-MAR-013  |Marrakech |ENDED   |1591      |7.5        |64         |28.87    |2026-12-20 14:04:49|
+|T-9777278521|U-35400|V-SC-0218 |SCOOTER     |S-RAB-080    |NULL       |Rabat     |RESERVED|NULL      |NULL       |73         |NULL     |2026-12-20 14:04:49|
+|T-9777266922|U-30917|V-EB-0984 |EBIKE       |S-CAS-134    |S-CAS-121  |Casablanca|ENDED   |1511      |6.3        |57         |21.63    |2026-12-20 14:04:49|
+|T-9777278522|U-22027|V-EB-0248 |EBIKE       |S-CAS-070    |NULL       |Casablanca|RESERVED|NULL      |NULL       |70         |NULL     |2026-12-20 14:04:49|
+|T-9777278523|U-27209|V-BK-0900 |BIKE        |S-RAB-010    |NULL       |Rabat     |RESERVED|NULL      |NULL       |NULL       |NULL     |2026-12-20 14:04:49|
+|T-9777272065|U-44697|V-EB-0155 |EBIKE       |S-CAS-077    |S-CAS-128  |Casablanca|ENDED   |634       |2.2        |55         |11.4     |2026-12-20 14:04:49|
+|T-9777276543|U-25715|V-BK-0146 |BIKE        |S-CAS-139    |NULL       |Casablanca|UNLOCKED|NULL      |NULL       |NULL       |NULL     |2026-12-20 14:04:49|
+|T-9777278526|U-15895|V-BK-0221 |BIKE        |S-TNG-054    |NULL       |Tanger    |RESERVED|NULL      |NULL       |NULL       |NULL     |2026-12-20 14:04:49|
+|T-9777257282|U-46618|V-EB-0301 |EBIKE       |S-CAS-017    |S-CAS-122  |Casablanca|ENDED   |3114      |12.0       |76         |40.33    |2026-12-20 14:04:50|
+|T-9777278527|U-23763|V-BK-0011 |BIKE        |S-CAS-047    |NULL       |Casablanca|RESERVED|NULL      |NULL       |NULL       |NULL     |2026-12-20 14:04:50|
++------------+-------+----------+------------+-------------+-----------+----------+--------+----------+-----------+-----------+---------+-------------------+
+only showing top 10 rows
+
+26/12/20 14:06:20 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 5266 milliseconds
+-------------------------------------------
+Batch: 1
+-------------------------------------------
++----------+--------------+-----+
+|city      |status        |count|
++----------+--------------+-----+
+|Marrakech |FAULT_REPORTED|150  |
+|Marrakech |RESERVED      |5211 |
+|Tanger    |ENDED         |3606 |
+|Rabat     |CANCELLED     |256  |
+|Tanger    |RESERVED      |3901 |
+|Casablanca|ENDED         |7464 |
+|Marrakech |CANCELLED     |281  |
+|Casablanca|UNLOCKED      |7714 |
+|Casablanca|FAULT_REPORTED|172  |
+|Tanger    |UNLOCKED      |3692 |
+|Rabat     |ENDED         |4471 |
+|Casablanca|CANCELLED     |500  |
+|Tanger    |CANCELLED     |234  |
+|Marrakech |UNLOCKED      |4925 |
+|Rabat     |FAULT_REPORTED|129  |
+|Tanger    |FAULT_REPORTED|98   |
+|Rabat     |UNLOCKED      |4518 |
+|Marrakech |ENDED         |4651 |
+|Rabat     |RESERVED      |4786 |
+|Casablanca|RESERVED      |8298 |
++----------+--------------+-----+
+
+-------------------------------------------
+Batch: 4
+-------------------------------------------
++------------+-------+----------+------------+-------------+-----------+----------+--------+----------+-----------+-----------+---------+-------------------+
+|trip_id     |user_id|vehicle_id|vehicle_type|start_station|end_station|city      |status  |duration_s|distance_km|battery_pct|price_mad|event_time         |
++------------+-------+----------+------------+-------------+-----------+----------+--------+----------+-----------+-----------+---------+-------------------+
+|T-9777278048|U-46207|V-EB-0863 |EBIKE       |S-CAS-112    |NULL       |Casablanca|UNLOCKED|NULL      |NULL       |58         |NULL     |2026-12-20 14:06:15|
+|T-9777277071|U-14151|V-EB-1011 |EBIKE       |S-RAB-026    |NULL       |Rabat     |UNLOCKED|NULL      |NULL       |59         |NULL     |2026-12-20 14:06:15|
+|T-9777264142|U-24958|V-EB-1074 |EBIKE       |S-MAR-004    |S-MAR-005  |Marrakech |ENDED   |1264      |4.5        |58         |18.75    |2026-12-20 13:55:10|
+|T-9777268818|U-16342|V-BK-0731 |BIKE        |S-RAB-034    |S-RAB-042  |Rabat     |ENDED   |1265      |4.3        |NULL       |10.43    |2026-12-20 14:06:15|
+|T-9777279099|U-24593|V-BK-0543 |BIKE        |S-CAS-128    |NULL       |Casablanca|RESERVED|NULL      |NULL       |NULL       |NULL     |2026-12-20 14:06:15|
+|T-9777262865|U-34445|V-BK-0699 |BIKE        |S-RAB-090    |S-RAB-022  |Rabat     |ENDED   |2374      |8.5        |NULL       |17.83    |2026-12-20 14:06:15|
+|T-9777277002|U-32908|V-EB-0298 |EBIKE       |S-CAS-135    |NULL       |Casablanca|UNLOCKED|NULL      |NULL       |78         |NULL     |2026-12-20 14:06:16|
+|T-9777261700|U-46767|V-BK-0386 |BIKE        |S-CAS-010    |S-CAS-004  |Casablanca|ENDED   |2391      |8.8        |NULL       |17.94    |2026-12-20 14:06:16|
+|T-9777277528|U-18512|V-EB-0007 |EBIKE       |S-MAR-011    |NULL       |Marrakech |UNLOCKED|NULL      |NULL       |77         |NULL     |2026-12-20 14:06:16|
+|T-9777276597|U-43190|V-EB-0993 |EBIKE       |S-CAS-026    |NULL       |Casablanca|UNLOCKED|NULL      |NULL       |66         |NULL     |2026-12-20 14:06:16|
++------------+-------+----------+------------+-------------+-----------+----------+--------+----------+-----------+-----------+---------+-------------------+
+only showing top 10 rows
+
+26/12/20 14:07:17 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 56305 milliseconds
+26/12/20 14:07:17 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 62454 milliseconds
+26/12/20 14:07:20 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 60193 milliseconds
+-------------------------------------------
+Batch: 5
+-------------------------------------------
++------------+-------+----------+------------+-------------+-----------+----------+--------+----------+-----------+-----------+---------+-------------------+
+|trip_id     |user_id|vehicle_id|vehicle_type|start_station|end_station|city      |status  |duration_s|distance_km|battery_pct|price_mad|event_time         |
++------------+-------+----------+------------+-------------+-----------+----------+--------+----------+-----------+-----------+---------+-------------------+
+|T-9777279134|U-21295|V-SC-0186 |SCOOTER     |S-RAB-088    |NULL       |Rabat     |RESERVED|NULL      |NULL       |36         |NULL     |2026-12-20 14:06:20|
+|T-9777277536|U-23823|V-EB-0603 |EBIKE       |S-CAS-053    |NULL       |Casablanca|UNLOCKED|NULL      |NULL       |79         |NULL     |2026-12-20 14:06:21|
+|T-9777279136|U-37044|V-SC-0080 |SCOOTER     |S-TNG-016    |NULL       |Tanger    |RESERVED|NULL      |NULL       |45         |NULL     |2026-12-20 14:06:21|
+|T-9777279003|U-15665|V-EB-0289 |EBIKE       |S-RAB-006    |NULL       |Rabat     |UNLOCKED|NULL      |NULL       |81         |NULL     |2026-12-20 14:06:21|
+|T-9777277060|U-12118|V-EB-0129 |EBIKE       |S-RAB-042    |NULL       |Rabat     |UNLOCKED|NULL      |NULL       |48         |NULL     |2026-12-20 14:06:21|
+|T-9777279137|U-42561|V-BK-0076 |BIKE        |S-RAB-069    |NULL       |Rabat     |RESERVED|NULL      |NULL       |NULL       |NULL     |2026-12-20 14:06:21|
+|T-9777274346|U-11734|V-BK-0432 |BIKE        |S-RAB-090    |S-RAB-015  |Rabat     |ENDED   |296       |0.8        |NULL       |3.97     |2026-12-20 14:01:01|
+|T-9777266096|U-35846|V-SC-0945 |SCOOTER     |S-TNG-042    |S-TNG-048  |Tanger    |ENDED   |771       |2.5        |85         |16.56    |2026-12-20 13:53:49|
+|T-9777256105|U-28292|V-EB-0139 |EBIKE       |S-TNG-005    |S-TNG-008  |Tanger    |ENDED   |3089      |11.9       |6          |40.04    |2026-12-20 14:06:21|
+|T-9777276719|U-35276|V-EB-0560 |EBIKE       |S-TNG-003    |NULL       |Tanger    |UNLOCKED|NULL      |NULL       |91         |NULL     |2026-12-20 14:06:22|
++------------+-------+----------+------------+-------------+-----------+----------+--------+----------+-----------+-----------+---------+-------------------+
+only showing top 10 rows
+
+26/12/20 14:07:22 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 5756 milliseconds
+-------------------------------------------
+Batch: 2
+-------------------------------------------
++----------+--------------+-----+
+|city      |status        |count|
++----------+--------------+-----+
+|Marrakech |FAULT_REPORTED|151  |
+|Marrakech |RESERVED      |5323 |
+|Tanger    |ENDED         |3666 |
+|Rabat     |CANCELLED     |259  |
+|Tanger    |RESERVED      |3971 |
+|Casablanca|ENDED         |7637 |
+|Marrakech |CANCELLED     |286  |
+|Casablanca|UNLOCKED      |7881 |
+|Casablanca|FAULT_REPORTED|177  |
+|Tanger    |UNLOCKED      |3760 |
+|Rabat     |ENDED         |4547 |
+|Casablanca|CANCELLED     |508  |
+|Tanger    |CANCELLED     |238  |
+|Marrakech |UNLOCKED      |5021 |
+|Rabat     |FAULT_REPORTED|129  |
+|Tanger    |FAULT_REPORTED|99   |
+|Rabat     |UNLOCKED      |4609 |
+|Marrakech |ENDED         |4744 |
+|Rabat     |RESERVED      |4880 |
+|Casablanca|RESERVED      |8454 |
++----------+--------------+-----+
+
+-------------------------------------------
+Batch: 6
+-------------------------------------------
++------------+-------+----------+------------+-------------+-----------+----------+--------+----------+-----------+-----------+---------+-------------------+
+|trip_id     |user_id|vehicle_id|vehicle_type|start_station|end_station|city      |status  |duration_s|distance_km|battery_pct|price_mad|event_time         |
++------------+-------+----------+------------+-------------+-----------+----------+--------+----------+-----------+-----------+---------+-------------------+
+|T-9777279518|U-32379|V-BK-0640 |BIKE        |S-CAS-037    |NULL       |Casablanca|RESERVED|NULL      |NULL       |NULL       |NULL     |2026-12-20 14:07:17|
+|T-9777276853|U-28327|V-SC-0695 |SCOOTER     |S-CAS-128    |NULL       |Casablanca|UNLOCKED|NULL      |NULL       |99         |NULL     |2026-12-20 14:07:17|
+|T-9777279136|U-37044|V-SC-0080 |SCOOTER     |S-TNG-016    |NULL       |Tanger    |UNLOCKED|NULL      |NULL       |45         |NULL     |2026-12-20 14:07:17|
+|T-9777271244|U-27475|V-BK-0777 |BIKE        |S-TNG-037    |S-TNG-016  |Tanger    |ENDED   |872       |2.0        |NULL       |7.81     |2026-12-20 14:07:18|
+|T-9777279524|U-39531|V-EB-0446 |EBIKE       |S-TNG-023    |NULL       |Tanger    |RESERVED|NULL      |NULL       |24         |NULL     |2026-12-20 14:07:18|
+|T-9777273006|U-22033|V-EB-0813 |EBIKE       |S-MAR-028    |NULL       |Marrakech |UNLOCKED|NULL      |NULL       |63         |NULL     |2026-12-20 13:58:03|
+|T-9777277616|U-33103|V-EB-0508 |EBIKE       |S-RAB-004    |S-RAB-018  |Rabat     |ENDED   |211       |0.7        |59         |6.46     |2026-12-20 14:07:18|
+|T-9777279531|U-15579|V-SC-0656 |SCOOTER     |S-CAS-021    |NULL       |Casablanca|RESERVED|NULL      |NULL       |32         |NULL     |2026-12-20 14:07:19|
+|T-9777277676|U-18655|V-BK-0304 |BIKE        |S-RAB-087    |NULL       |Rabat     |UNLOCKED|NULL      |NULL       |NULL       |NULL     |2026-12-20 14:07:19|
+|T-9777279533|U-29917|V-EB-0944 |EBIKE       |S-RAB-069    |NULL       |Rabat     |RESERVED|NULL      |NULL       |81         |NULL     |2026-12-20 14:07:19|
++------------+-------+----------+------------+-------------+-----------+----------+--------+----------+-----------+-----------+---------+-------------------+
+only showing top 10 rows
+
+26/12/20 14:08:40 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 77244 milliseconds
+26/12/20 14:08:40 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 83061 milliseconds
+26/12/20 14:08:41 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 81085 milliseconds
+-------------------------------------------
+Batch: 7
+-------------------------------------------
++------------+-------+----------+------------+-------------+-----------+----------+--------+----------+-----------+-----------+---------+-------------------+
+|trip_id     |user_id|vehicle_id|vehicle_type|start_station|end_station|city      |status  |duration_s|distance_km|battery_pct|price_mad|event_time         |
++------------+-------+----------+------------+-------------+-----------+----------+--------+----------+-----------+-----------+---------+-------------------+
+|T-9777269804|U-35185|V-EB-0239 |EBIKE       |S-TNG-015    |S-TNG-025  |Tanger    |ENDED   |1338      |5.0        |59         |19.61    |2026-12-20 14:07:23|
+|T-9777269755|U-10460|V-SC-0723 |SCOOTER     |S-CAS-119    |S-CAS-082  |Casablanca|ENDED   |1097      |4.8        |70         |21.46    |2026-12-20 14:07:23|
+|T-9777279554|U-31759|V-EB-0873 |EBIKE       |S-RAB-052    |NULL       |Rabat     |RESERVED|NULL      |NULL       |32         |NULL     |2026-12-20 14:07:23|
+|T-9777279555|U-39961|V-BK-0635 |BIKE        |S-CAS-016    |NULL       |Casablanca|RESERVED|NULL      |NULL       |NULL       |NULL     |2026-12-20 14:07:23|
+|T-9777279095|U-40703|V-EB-0514 |EBIKE       |S-MAR-003    |NULL       |Marrakech |UNLOCKED|NULL      |NULL       |68         |NULL     |2026-12-20 14:07:23|
+|T-9777278495|U-48354|V-EB-0941 |EBIKE       |S-MAR-062    |NULL       |Marrakech |UNLOCKED|NULL      |NULL       |86         |NULL     |2026-12-20 14:07:23|
+|T-9777275227|U-36637|V-EB-0612 |EBIKE       |S-MAR-076    |S-MAR-063  |Marrakech |ENDED   |273       |0.8        |76         |7.19     |2026-12-20 14:07:23|
+|T-9777279558|U-31980|V-EB-0329 |EBIKE       |S-MAR-066    |NULL       |Marrakech |RESERVED|NULL      |NULL       |29         |NULL     |2026-12-20 14:07:23|
+|T-9777277836|U-32067|V-SC-0850 |SCOOTER     |S-CAS-082    |NULL       |Casablanca|UNLOCKED|NULL      |NULL       |23         |NULL     |2026-12-20 14:07:24|
+|T-9777278648|U-47204|V-EB-0353 |EBIKE       |S-CAS-064    |NULL       |Casablanca|UNLOCKED|NULL      |NULL       |53         |NULL     |2026-12-20 14:07:24|
++------------+-------+----------+------------+-------------+-----------+----------+--------+----------+-----------+-----------+---------+-------------------+
+only showing top 10 rows
+
+26/12/20 14:08:47 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 7203 milliseconds
+26/12/20 14:09:57 ERROR WriteToDataSourceV2Exec: Data source write support MicroBatchWrite[epoch: 8, writer: ConsoleWriter[numRows=10, truncate=false]] is aborting.
+26/12/20 14:09:57 ERROR WriteToDataSourceV2Exec: Data source write support MicroBatchWrite[epoch: 8, writer: ConsoleWriter[numRows=10, truncate=false]] aborted.
+26/12/20 14:09:59 ERROR FileFormatWriter: Aborting job 7ae3463a-a5f3-4468-8fa6-213adfcd1bc7.
+java.lang.InterruptedException
+	at java.base/java.util.concurrent.locks.AbstractQueuedSynchronizer.acquireSharedInterruptibly(Unknown Source)
+	at scala.concurrent.impl.Promise$DefaultPromise.tryAwait(Promise.scala:242)
+	at scala.concurrent.impl.Promise$DefaultPromise.ready(Promise.scala:258)
+	at scala.concurrent.impl.Promise$DefaultPromise.ready(Promise.scala:187)
+	at org.apache.spark.util.ThreadUtils$.awaitReady(ThreadUtils.scala:342)
+	at org.apache.spark.scheduler.DAGScheduler.runJob(DAGScheduler.scala:986)
+	at org.apache.spark.SparkContext.runJob(SparkContext.scala:2393)
+	at org.apache.spark.sql.execution.datasources.FileFormatWriter$.$anonfun$executeWrite$1(FileFormatWriter.scala:241)
+	at org.apache.spark.sql.execution.datasources.FileFormatWriter$.writeAndCommit(FileFormatWriter.scala:271)
+	at org.apache.spark.sql.execution.datasources.FileFormatWriter$.executeWrite(FileFormatWriter.scala:212)
+	at org.apache.spark.sql.execution.datasources.FileFormatWriter$.write(FileFormatWriter.scala:193)
+	at org.apache.spark.sql.execution.streaming.FileStreamSink.addBatch(FileStreamSink.scala:171)
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.$anonfun$runBatch$17(MicroBatchExecution.scala:732)
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId$6(SQLExecution.scala:125)
+	at org.apache.spark.sql.execution.SQLExecution$.withSQLConfPropagated(SQLExecution.scala:201)
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId$1(SQLExecution.scala:108)
+	at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:900)
+	at org.apache.spark.sql.execution.SQLExecution$.withNewExecutionId(SQLExecution.scala:66)
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.$anonfun$runBatch$16(MicroBatchExecution.scala:729)
+	at org.apache.spark.sql.execution.streaming.ProgressReporter.reportTimeTaken(ProgressReporter.scala:427)
+	at org.apache.spark.sql.execution.streaming.ProgressReporter.reportTimeTaken$(ProgressReporter.scala:425)
+	at org.apache.spark.sql.execution.streaming.StreamExecution.reportTimeTaken(StreamExecution.scala:67)
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.runBatch(MicroBatchExecution.scala:729)
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.$anonfun$runActivatedStream$2(MicroBatchExecution.scala:286)
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.java:23)
+	at org.apache.spark.sql.execution.streaming.ProgressReporter.reportTimeTaken(ProgressReporter.scala:427)
+	at org.apache.spark.sql.execution.streaming.ProgressReporter.reportTimeTaken$(ProgressReporter.scala:425)
+	at org.apache.spark.sql.execution.streaming.StreamExecution.reportTimeTaken(StreamExecution.scala:67)
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.$anonfun$runActivatedStream$1(MicroBatchExecution.scala:249)
+	at org.apache.spark.sql.execution.streaming.ProcessingTimeExecutor.execute(TriggerExecutor.scala:67)
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.runActivatedStream(MicroBatchExecution.scala:239)
+	at org.apache.spark.sql.execution.streaming.StreamExecution.$anonfun$runStream$1(StreamExecution.scala:311)
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.java:23)
+	at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:900)
+	at org.apache.spark.sql.execution.streaming.StreamExecution.org$apache$spark$sql$execution$streaming$StreamExecution$$runStream(StreamExecution.scala:289)
+	at org.apache.spark.sql.execution.streaming.StreamExecution$$anon$1.$anonfun$run$1(StreamExecution.scala:211)
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.java:23)
+	at org.apache.spark.JobArtifactSet$.withActiveJobArtifactState(JobArtifactSet.scala:94)
+	at org.apache.spark.sql.execution.streaming.StreamExecution$$anon$1.run(StreamExecution.scala:211)
+26/12/20 14:09:59 ERROR WriteToDataSourceV2Exec: Data source write support MicroBatchWrite[epoch: 3, writer: ConsoleWriter[numRows=20, truncate=false]] is aborting.
+26/12/20 14:09:59 ERROR WriteToDataSourceV2Exec: Data source write support MicroBatchWrite[epoch: 3, writer: ConsoleWriter[numRows=20, truncate=false]] aborted.
+26/12/20 14:10:00 WARN TaskSetManager: Lost task 188.0 in stage 20.0 (TID 837) (172.18.0.6 executor 0): TaskKilled (Stage cancelled: Job 16 cancelled part of cancelled job group 358b4cf7-4a10-46de-b1d6-df99ff3ad5da)
+26/12/20 14:10:00 WARN TaskSetManager: Lost task 189.0 in stage 20.0 (TID 838) (172.18.0.6 executor 0): TaskKilled (Stage cancelled: Job 16 cancelled part of cancelled job group 358b4cf7-4a10-46de-b1d6-df99ff3ad5da)
+26/12/20 14:10:02 WARN TaskSetManager: Lost task 185.0 in stage 20.0 (TID 836) (172.18.0.5 executor 1): TaskKilled (Stage cancelled: Job 16 cancelled part of cancelled job group 358b4cf7-4a10-46de-b1d6-df99ff3ad5da)
+26/12/20 14:10:02 WARN TaskSetManager: Lost task 186.0 in stage 20.0 (TID 839) (172.18.0.5 executor 1): TaskKilled (Stage cancelled: Job 16 cancelled part of cancelled job group 358b4cf7-4a10-46de-b1d6-df99ff3ad5da)
+=== ASSERT OK : 66391 événements JSON dans s3a://lake/bronze/trips_raw ===
+root
+ |-- battery_pct: long (nullable = true)
+ |-- city: string (nullable = true)
+ |-- distance_km: double (nullable = true)
+ |-- duration_s: long (nullable = true)
+ |-- end_station: string (nullable = true)
+ |-- event_time: string (nullable = true)
+ |-- price_mad: double (nullable = true)
+ |-- start_station: string (nullable = true)
+ |-- status: string (nullable = true)
+ |-- trip_id: string (nullable = true)
+ |-- user_id: string (nullable = true)
+ |-- vehicle_id: string (nullable = true)
+ |-- vehicle_type: string (nullable = true)
+
